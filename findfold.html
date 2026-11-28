@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FindFold is a local-first lost-and-found register for shared spaces.">
+<title>FindFold — Every lost thing deserves a way home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#f7faf8;--surface:#fff;--ink:#10231b;--muted:#50665b;--line:#dce8e1;--soft:#e6f7ed;--green:#047857;--mint:#10b981;--shadow:0 12px 38px #10231b0b;--title:'Plus Jakarta Sans',system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#081713;--surface:#11261e;--ink:#ebfff4;--muted:#adc4b9;--line:#29463a;--soft:#17382a;--green:#70e9b5;--shadow:0 12px 38px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}a{color:inherit}button,summary{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}:focus-visible{outline:3px solid #1bbd83;outline-offset:4px}[hidden]{display:none!important}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:var(--title);line-height:1.13;letter-spacing:-.045em}h2{font-size:clamp(2rem,4.5vw,3.8rem)}h3{font-size:1.35rem}p{overflow-wrap:anywhere}svg{vertical-align:middle}.icon{width:20px;height:20px;flex:none}.brand{display:inline-flex;align-items:center;gap:10px;font:800 1.3rem var(--title);letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand svg{width:37px;height:37px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:650;font-size:.88rem;text-decoration:none;white-space:normal;text-align:center;transition:translate .18s,background .18s,border-color .18s}.btn:hover{translate:0 -2px;border-color:#10b981}.btn.primary{background:#047857;color:#fff;border-color:#047857}.btn.primary:hover{background:#05664d}.btn.danger{color:#b32631;border-color:#f0adb2;background:var(--surface)}[data-theme=dark] .btn.danger{color:#ffabb1}.btn.icononly{padding:9px;min-width:44px}.btn.ghost{background:transparent}.eyebrow{display:flex;align-items:center;gap:9px;font-size:.75rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}.eyebrow:before{content:'';width:18px;height:1px;background:currentColor}.muted{color:var(--muted)}.small{font-size:.83rem}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:14px}.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}.skip{position:fixed;top:8px;left:8px;z-index:50;transform:translateY(-160%)}.skip:focus{transform:none}
+.landing{overflow:clip}.topbar{position:sticky;top:14px;z-index:8;margin:14px auto -73px;width:min(1300px,calc(100% - 48px));display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px 10px 18px;color:#eefbf4;background:#102920ed;border:1px solid #b8f0d32b;border-radius:15px;box-shadow:0 12px 32px #0003;backdrop-filter:blur(18px)}.topbar .btn{--surface:#19372b;--line:#416653;--ink:#f0fff7}.topbar .primary,.hero .primary,.final-cta .primary{background:#a9f4c8;color:#0b3020;border-color:#a9f4c8}.topbar .primary:hover,.hero .primary:hover,.final-cta .primary:hover{background:#d0ffe2}.toplinks{display:flex;gap:clamp(12px,2vw,30px);align-items:center}.toplinks a{font-size:.85rem;color:#cce3d7;text-decoration:none}.toplinks a:hover{color:white}.mobile-menu{display:none}
+.hero{position:relative;background:radial-gradient(ellipse at 77% 52%,#1c5038,transparent 47%),linear-gradient(120deg,#081a13,#102e21 70%,#0b2419);color:#f3fff8;padding:147px 0 68px;isolation:isolate}.hero:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.24;background-image:radial-gradient(#91d9af 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 22%,black 85%)}.hero-layout{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;min-height:512px}.hero-copy{z-index:1}.hero .eyebrow,.final-cta .eyebrow{color:#a9f4c8}.hero h1{font-size:clamp(3rem,5.2vw,5.15rem);font-weight:800;line-height:1.01;letter-spacing:-.072em;margin:20px 0 24px}.hero h1 span{display:block;color:#a9f4c8}.hero p{max-width:400px;color:#c6e1d2;font-size:1.14rem;margin-bottom:30px}.hero .ghost{color:#f5fff9;border-color:#658675}.hero .btn{min-height:50px}.scene{position:relative;min-width:0;aspect-ratio:1.22;isolation:isolate;overflow:hidden;perspective:900px}.scene canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}.scene.webgl .stage{visibility:hidden}.stage{position:absolute;inset:0;transform-style:preserve-3d}.orbit{position:absolute;left:12%;right:12%;top:47%;height:42%;border:1px solid #9effbe47;border-radius:50%;transform:rotateX(56deg) rotateZ(-14deg);box-shadow:0 0 28px #71eb9924,inset 0 0 32px #71eb991c}.orbit.second{inset:32% 6% 15%;transform:rotateX(53deg) rotateZ(20deg);border-style:dashed}.crate{position:absolute;left:35%;top:36%;width:31%;height:34%;display:grid;place-items:center;background:linear-gradient(137deg,#b4f4bd,#47a66d 57%,#188653);border:1px solid #dbffde;border-radius:16%;box-shadow:11px 14px 0 #226444,22px 28px 0 #184c34,0 0 60px #84f5a865;color:#113b28;transform:rotate(-12deg) skewY(7deg);animation:crate 12s infinite}.crate .icon{width:45%;height:45%}.float-item{position:absolute;display:grid;place-items:center;width:16%;aspect-ratio:1;background:linear-gradient(140deg,#e9fae9,#85c5ac);border-radius:24%;border:1px solid #ecffec;color:#17382a;box-shadow:6px 8px 0 #2c7555,0 14px 25px #001d14aa;transform:rotate(var(--r));animation:float 12s infinite;animation-delay:var(--delay)}.float-item .icon{width:56%;height:56%;stroke-width:1.35}.float-item span,.scene-label{position:absolute;white-space:nowrap;font:700 clamp(.49rem,1vw,.68rem) Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#d9ffeb;background:#143b2b;border:1px solid #649d7a;border-radius:5px;padding:4px 6px}.float-item span{bottom:-7px;right:-30%}.scene-label{left:7%;bottom:6%;z-index:3;background:#102c20;letter-spacing:.13em}.scene-label:before{content:'●';color:#9ff8bc;margin-right:7px}.scene:not(.in-view) *{animation-play-state:paused!important}@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}20%{transform:translateY(-13%) rotate(calc(var(--r) + 9deg))}50%,65%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(var(--r));opacity:.12}85%{opacity:1}}@keyframes crate{0%,100%{filter:brightness(1)}57%{filter:brightness(1.5)}}
+.hero-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid #a6d7b044;color:#b5d5c5;font-size:.82rem}.hero-strip span{display:flex;align-items:center;gap:7px}
+.section{padding:clamp(62px,9vw,120px) 0}.section.alt{background:var(--surface);border-block:1px solid var(--line)}.section-title{display:grid;gap:14px;margin-bottom:33px;max-width:760px}.section-title p{color:var(--muted);max-width:590px}.problem-grid,.steps,.bento,.cases{display:grid;gap:12px}.problem-grid{grid-template-columns:repeat(5,1fr)}.panel,.tile,.step,.case{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}.problem-grid .tile{min-height:140px;display:grid;gap:15px;align-content:center}.tile .icon,.step .icon{color:var(--green);width:30px;height:30px}.tile h3,.step h3{font-size:1.08rem}.tile p,.step p{font-size:.9rem;color:var(--muted);margin-top:7px}.browser-wrap{perspective:1400px}.browser{margin:40px auto 0;max-width:1050px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 34px 70px #092b2423;overflow:hidden;transform:rotateX(var(--tilt,0deg));transform-origin:center top}.browser-top{background:var(--soft);padding:12px 17px;display:flex;align-items:center;gap:12px;font-size:.82rem}.browser-top i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:14px 0 0 #66af91,28px 0 0 #a2d2bb;margin-right:32px}.preview-inner{display:grid;grid-template-columns:185px 1fr;min-height:320px}.preview-side{padding:18px;border-right:1px solid var(--line);background:var(--bg)}.preview-main{padding:23px;display:grid;align-content:start;gap:16px}.preview-main input{width:min(100%,270px)}.preview-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.preview-item{border:1px solid var(--line);border-radius:11px;padding:12px;display:grid;justify-items:start;gap:8px}.preview-item .item-art{width:100%;height:54px}
+.steps{grid-template-columns:repeat(4,1fr)}.step{position:relative;min-height:165px;display:grid;gap:8px;align-content:start}.step .step-no{color:var(--green);font-size:.78rem;font-weight:750}.step:not(:last-child):after{content:'';position:absolute;width:17px;height:2px;right:-16px;top:39%;background:linear-gradient(90deg,var(--mint),transparent);animation:line 2s alternate infinite}@keyframes line{to{opacity:.2}}
+.bento{grid-template-columns:repeat(4,1fr)}.bento .tile:nth-child(1),.bento .tile:nth-child(4){grid-column:span 2}.mini{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:60px;margin-bottom:14px;padding:9px;background:var(--soft);border-radius:9px;color:var(--green);font-size:.76rem;overflow:hidden}.mini span{background:var(--surface);padding:4px 8px;border-radius:7px;border:1px solid var(--line);transition:transform .25s}.tile:hover .mini span:nth-of-type(odd){transform:translateY(-3px)}.cases{grid-template-columns:repeat(3,1fr)}.case{padding:0}.case summary{padding:17px;font-weight:700}.case p{padding:0 17px 17px;color:var(--muted)}.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.privacy-grid ul{margin:0;padding-left:22px}.privacy-grid li+li{margin-top:9px}.pricing{max-width:660px;margin:auto;display:grid;gap:18px;padding:clamp(20px,4vw,43px);background:linear-gradient(135deg,var(--surface),var(--soft))}.pricing .price{font:800 3.4rem var(--title);letter-spacing:-.07em}.pricing ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:0;padding-inline-start:22px}.faq{max-width:840px;margin:auto}.faq details{border-bottom:1px solid var(--line)}.faq summary{padding:18px 4px;font-weight:700}.faq details[open] p{padding:0 4px 18px;color:var(--muted);animation:arrive .25s both}.final-cta{background:radial-gradient(ellipse at right,#226644,#0b2e20 62%);color:#f1fff6}.final-layout{display:grid;grid-template-columns:1fr .75fr;align-items:center;gap:24px}.final-layout .scene{max-height:340px}.final-layout h2{margin:13px 0 23px}.footer{padding:34px 0}.footer a{text-decoration:none}.footer a:hover{text-decoration:underline}.footer .row{gap:15px}.reveal.in-view{animation:arrive .65s both;animation-delay:var(--stagger,0ms)}@keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+</style>
+<style>
+.app{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr)}.sidebar{height:100dvh;position:sticky;top:0;background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:16px;overflow:auto}.sidebar>.brand{margin:3px 8px 12px}.side-nav,.side-bottom{display:grid;gap:4px}.side-bottom{margin-top:auto}.nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;display:flex;align-items:center;gap:10px;border-radius:9px;min-height:44px;padding:7px 10px;font-size:.88rem;font-weight:600}.nav-btn:hover,.nav-btn[aria-current=page]{background:var(--soft);color:var(--green)}.app-header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;padding:9px clamp(14px,3vw,37px);background:var(--surface);border-bottom:1px solid var(--line)}.app-header .brand,.mobile-nav,.mobile-add{display:none}.content{max-width:1500px;margin:auto;padding:clamp(17px,3vw,37px)}.content h1{font-size:clamp(2rem,4.3vw,3rem)}.page-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}.page-head p{margin-top:5px}.demo-banner{padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:10px;margin-bottom:20px}.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:17px}.metric{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--surface);min-width:0}.metric strong{display:block;font:800 clamp(1.5rem,3vw,2.25rem) var(--title);margin-top:6px;letter-spacing:-.06em}.dash-grid,.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel h2,.panel h3{font-size:1.17rem;margin-bottom:13px}.panel p+p{margin-top:8px}.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:.73rem;font-weight:750;white-space:nowrap;background:var(--soft);color:var(--green)}.badge.Claimed{background:#fff0ce;color:#754800}.badge.Returned{background:#d9edff;color:#16496b}.item-art{display:grid;place-items:center;background:var(--soft);color:var(--green);border-radius:10px;overflow:hidden}.item-art .icon{width:34px;height:34px}.item-art img{width:100%;height:100%;object-fit:cover}.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:13px}.item-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;gap:8px;min-width:0}.item-card .item-art{height:118px}.item-card .item-art img{height:118px}.item-card h3{overflow-wrap:anywhere;font-size:1.12rem}.item-list{display:grid;gap:7px}.item-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}.item-row:last-child{border-bottom:0}.item-row .item-art{width:38px;height:38px;flex:none}.item-row .item-art .icon{width:22px;height:22px}.item-row strong{overflow-wrap:anywhere}.item-name{background:transparent;border:0;color:var(--green);font-weight:700;text-align:left;padding:5px 0;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.activity{display:grid;gap:8px;list-style:none;margin:0;padding:0}.activity li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.activity li:last-child{border-bottom:0}.chart{display:grid;gap:7px}.bar-row{display:grid;grid-template-columns:minmax(76px,1fr) 2fr auto;gap:8px;align-items:center;font-size:.83rem}.bar-row span:first-child{overflow-wrap:anywhere}.track{background:var(--soft);border-radius:6px;min-height:8px;overflow:hidden}.track i{display:block;height:8px;background:#07865f;border-radius:6px}.months{display:flex;justify-content:space-around;gap:7px;overflow:auto}.month{flex:1;min-width:32px;text-align:center;font-size:.72rem}.columns{height:105px;display:flex;align-items:end;justify-content:center;gap:3px;margin-bottom:5px;border-bottom:1px solid var(--line)}.columns i{width:min(16px,34%);background:#07865f;border-radius:3px 3px 0 0}.columns i+i{background:#578aba}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;margin-top:9px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#07865f;margin-right:5px}.legend span+span i{background:#578aba}
+input,textarea,select{max-width:100%;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;min-width:0}textarea{resize:vertical;min-height:80px}input[type=color]{padding:4px;width:70px}input[type=checkbox]{min-height:auto;accent-color:#047857}label.field{display:grid;gap:5px;font-size:.86rem;font-weight:650;min-width:0}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.filterbox{display:grid;gap:10px;margin-bottom:15px}.filterbox .field-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.search{flex:1 1 220px}.empty{padding:24px 13px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:.87rem}th,td{padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}.selection{box-shadow:inset 0 0 0 1px var(--green);background:var(--soft)}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.detail-grid div{border-bottom:1px solid var(--line);padding-bottom:7px;overflow-wrap:anywhere;white-space:pre-wrap}.detail-grid dt{font-size:.78rem;color:var(--muted)}.detail-grid dd{margin:3px 0 0}
+dialog{max-width:min(680px,calc(100% - 24px));width:100%;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px #0005;overflow:auto}dialog::backdrop{background:#052015a8;backdrop-filter:blur(3px)}.dialog-head{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 17px}.dialog-head h2{font-size:1.35rem}.dialog-body{padding:18px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:13px}.dialog-photo{width:100%;max-height:245px;object-fit:contain;border-radius:10px;background:var(--bg)}.notice{padding:10px;border-radius:8px;background:var(--soft);font-size:.87rem}.error{color:#ab2634;font-size:.88rem;font-weight:650}[data-theme=dark] .error{color:#ff9aa2}.toast{position:fixed;z-index:14;bottom:17px;right:17px;max-width:min(400px,calc(100% - 34px));padding:12px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 10px 35px #0004}.toast:empty{padding:0;border:0;box-shadow:none}.work-select{width:100%;text-overflow:ellipsis}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.toplinks{gap:12px}.topbar{gap:10px}.topbar .btn{padding:8px 10px}}
+@media(max-width:850px){.toplinks,.topbar .nav-demo{display:none}.mobile-menu{display:inline-flex}.toplinks.open{display:grid;position:absolute;inset:calc(100% + 7px) 0 auto;padding:14px;background:#102920;border:1px solid #416653;border-radius:13px}.toplinks.open a{padding:8px}.hero-layout{grid-template-columns:1fr;min-height:0}.hero{padding-top:112px}.hero-copy{max-width:650px}.hero .scene{width:min(100%,580px);justify-self:center}.problem-grid{grid-template-columns:repeat(3,1fr)}.bento{grid-template-columns:repeat(3,1fr)}.app{grid-template-columns:184px minmax(0,1fr)}.sidebar{padding-inline:9px}.filterbox .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}.topbar{width:calc(100% - 22px);padding:8px;top:8px}.topbar .brand{font-size:1.1rem;gap:5px}.topbar .brand svg{width:30px;height:30px}.topbar .row{gap:5px;flex-wrap:nowrap}.btn{padding-inline:10px}.hero{padding-bottom:35px}.hero h1{font-size:clamp(2.75rem,11vw,4.4rem)}.hero p{font-size:1rem}.scene{margin-top:15px}.hero-strip{margin-top:12px}.problem-grid,.cases,.steps,.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.step:after{display:none}.privacy-grid,.final-layout{grid-template-columns:1fr}.final-layout .scene{max-width:420px;margin:auto;width:100%}.preview-inner{grid-template-columns:1fr}.preview-side{border-right:0;border-bottom:1px solid var(--line);padding:10px}.preview-side p{display:none}.preview-main{padding:12px}.preview-items{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-item{padding:8px}.pricing ul{grid-template-columns:1fr}.app{display:block;padding-bottom:72px}.sidebar{display:none}.app-header{min-height:62px}.app-header .brand{display:inline-flex}.app-header .work-select{max-width:45vw}.mobile-nav{display:flex;position:fixed;z-index:6;bottom:0;left:0;right:0;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:4px 2px max(5px,env(safe-area-inset-bottom))}.mobile-nav .nav-btn{flex:1;flex-direction:column;gap:2px;align-items:center;font-size:.71rem;padding:5px 3px}.mobile-add{display:flex;position:fixed;bottom:72px;right:14px;z-index:5;box-shadow:var(--shadow)}.dash-grid,.report-grid{grid-template-columns:1fr}.metric{padding:8px}.metric .small{font-size:.72rem}.item-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.item-row .row{flex-wrap:nowrap}.item-row>.row:first-child{min-width:0}.toast{bottom:71px}.app .page-head>.btn{display:none}dialog[data-kind=itemform]{margin:0;max-width:none;max-height:none;height:100dvh;border-radius:0}.bar-row{grid-template-columns:minmax(76px,1fr) 1fr auto}}
+@media(max-width:370px){.topbar .primary{font-size:.74rem}.topbar .btn.icononly{min-width:38px;padding:5px}.field-grid{grid-template-columns:1fr}.hero .row{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;translate:none!important}.browser{transform:none!important}}
+.hero{background-size:115% 115%,100% 100%;animation:ambient 12s ease-in-out infinite alternate}.hero:not(:has(.scene.in-view)){animation-play-state:paused}@keyframes ambient{to{background-position:100% 30%,0 0}}
+.btn{transform:translate(var(--mag-x,0px),var(--mag-y,0px));transition:translate .18s,background .18s,border-color .18s,transform .2s}
+.problem-grid .tile{rotate:calc(var(--disorder,0)*var(--angle,0deg));translate:0 calc(var(--disorder,0)*var(--shift,0px));transition:rotate .15s linear,translate .15s linear}.problem-grid .tile:nth-child(1){--angle:-5deg;--shift:12px}.problem-grid .tile:nth-child(2){--angle:4deg;--shift:-7px}.problem-grid .tile:nth-child(3){--angle:-3deg;--shift:9px}.problem-grid .tile:nth-child(4){--angle:4deg;--shift:-9px}.problem-grid .tile:nth-child(5){--angle:-4deg;--shift:10px}
+.app-header>.row{min-width:0;overflow-wrap:anywhere}.app-header .work-select{width:min(33%,235px);flex:none}
+.app-header>.row strong{min-width:0}
+main:focus{outline:none}
+.photo-frame.photo-loading{min-height:115px;border-radius:10px}.photo-loading{background:linear-gradient(100deg,var(--soft) 38%,var(--bg) 49%,var(--soft) 60%);background-size:250% 100%;animation:photo-load 1.45s ease-in-out infinite}@keyframes photo-load{to{background-position:-150% 0}}
+@media(max-width:620px){.app-header .brand{font-size:1rem;gap:6px}.app-header .brand svg{width:29px;height:29px}.app-header>.row{line-height:1.25;gap:4px}.app-header>.row .icon{width:15px;height:15px}.app-header .work-select{width:39%}.mobile-add{bottom:calc(70px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.btn{transform:none!important}.problem-grid .tile{rotate:none!important}}
+</style>
+</head>
+<body>
+<a class="skip btn" id="skip" href="#home">Skip to content</a>
+<div class="landing" id="landing"></div>
+<div class="app" id="app" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head row between"><h2 id="dialog-title"></h2><button class="btn icononly" type="button" aria-label="Close dialog" data-act="close">✕</button></div><div class="dialog-body" id="dialog-body"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const glyphs = {
+box:'M3 7l9-4 9 4v10l-9 4-9-4V7zm0 0 9 4 9-4m-9 4v10M8 5l9 4',
+check:'m4 12 5 5L20 6', key:'M15 10a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-4-2-8 8v4h4l2-2v-2h2l2-2',wallet:'M20 8V5H4a2 2 0 0 0-2 2v12h20V8H4m18 3h-5a2 2 0 0 0 0 4h5', bag:'M8 6V4a4 4 0 0 1 8 0v2M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v12H5V9zm0 6h14m-9-5h4',watch:'M9 6l1-5h4l1 5m-6 12 1 5h4l1-5m3-6a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-6-3v3l2 1',bottle:'M9 4V1h6v3m-6 0h6v3l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V4zm-3 9h12m-12 5h12',audio:'M3 13v-2a9 9 0 0 1 18 0v2M3 13h4v7H5a2 2 0 0 1-2-2v-5zm18 0h-4v7h2a2 2 0 0 0 2-2v-5z',
+grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',search:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-2 4 6 6', activity:'M2 12h5l3-7 4 14 3-7h5', chart:'M4 3v17h17M8 15v-3m5 3V8m5 7V5', settings:'M3 6h18M3 12h18M3 18h18M8 4v4m8 2v4m-7 2v4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-13-3a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01',moon:'M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z',menu:'M3 5h18M3 12h18M3 19h18',plus:'M12 4v16M4 12h16',web:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20m-10-10a17 17 0 0 1 0 20 17 17 0 0 1 0-20Z',lock:'M5 10h14v11H5zm3 0V6a4 4 0 0 1 8 0v4m-4 4v3',paper:'M5 2h10l4 4v16H5zm9 0v5h5M8 11h8m-8 4h8m-8 4h6',message:'M3 4h18v13H9l-6 4V4zm4 5h10m-10 4h7',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',tag:'M3 3h8l10 10-8 8L3 11zm4 4h.01',download:'M12 2v13m-4-4 4 4 4-4M4 16v5h16v-5',photo:'M3 4h18v16H3zm0 13 5-5 4 4 3-3 6 5m-6-9h.01',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2'
+};
+const icon = (name) => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(glyphs[name] || glyphs.box)+'"/></svg>';
+const logo = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#a9f4c8"/><path d="M10 12.5 20 8l10 4.5v12L20 29l-6 4v-7l-4-1.5v-12Z" fill="#103a29"/><path d="m10 12.5 10 4.8 10-4.8M20 17.3V29" stroke="#62b993" stroke-width="1.1"/><path d="m16.4 21 2.5 2.4 5-5.3" stroke="#d5ffe5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const brand = '<a class="brand" href="#home" data-act="home">'+logo+'FindFold</a>';
+const button = (label, action, cls = '', ico = '') => '<button type="button" class="btn '+cls+'" data-act="'+action+'">'+(ico?icon(ico):'')+label+'</button>';
+const themeButton = '<button type="button" class="btn icononly" data-act="theme" aria-label="Toggle light or dark theme" title="Theme">'+icon('moon')+'</button>';
+const statuses = ['Found','Claimed','Returned'];
+const categories = ['Electronics','Keys','Wallets','Bags','Clothing','Jewellery','Books','Stationery','Water bottles','Documents','Sports equipment','Other'];
+const conditions = ['Good','Fair','Damaged','Unknown'];
+const orgs = ['Apartment society','School','Office','Club','Hotel','Other'];
+const workspaceIcons = {box:'Box',bag:'Bag',key:'Key',tag:'Tag',grid:'Grid',lock:'Lock'};
+const categoryIcon = {'Electronics':'audio','Keys':'key','Wallets':'wallet','Bags':'bag','Jewellery':'watch','Water bottles':'bottle','Books':'paper','Documents':'paper','Stationery':'paper'};
+const badge = status => '<span class="badge '+esc(status)+'">'+esc(status)+'</span>';
+const localDay = (date = new Date()) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+const dayAgo = days => {const date = new Date(); date.setDate(date.getDate()-days);return localDay(date)};
+const demoItems = [
+ ['Blue water bottle','Water bottles','Found',2,'Gym entrance','Shelf A','Blue'],
+ ['Black wallet','Wallets','Claimed',5,'Lobby sofa','Locker 2','Black'],
+ ['School backpack','Bags','Returned',9,'East stairwell','Shelf B','Green'],
+ ['House keys','Keys','Found',35,'Parking gate','Locker 1','Silver'],
+ ['Wireless earbuds','Electronics','Claimed',13,'Reading room','Locker 2','White'],
+ ['Wristwatch','Jewellery','Returned',22,'Café counter','Locker 1','Gold']
+].map(([name,category,status,days,location,storage,color], index) => {
+  const foundDate=dayAgo(days);
+  return {id:'DEMO-00'+(index+1),workspaceId:'demo',name,category,status,foundDate,foundTime:'10:30',location,storage,color,description:'Fictional item for exploring the FindFold register.',condition:'Good',created:foundDate+'T10:30:00.000Z',updated:foundDate+'T10:30:00.000Z',claimDate:status==='Found'?'':dayAgo(days-1),returnDate:status==='Returned'?dayAgo(days-2):'',returnTime:status==='Returned'?'14:00':'',staff:status==='Returned'?'Reception team':''};
+});
+const demoActivity = demoItems.flatMap(item => [
+  {action:'Item registered',itemId:item.id,label:item.name,at:item.created,from:'',to:'Found'},
+  ...(item.claimDate?[{action:'Status changed',itemId:item.id,label:item.name,at:item.claimDate+'T11:00:00.000Z',from:'Found',to:'Claimed'}]:[]),
+  ...(item.returnDate?[{action:'Item returned',itemId:item.id,label:item.name,at:item.returnDate+'T14:00:00.000Z',from:'Claimed',to:'Returned'}]:[])
+]).sort((a,b)=>b.at.localeCompare(a.at));
+const links = [['product','Product'],['how','How It Works'],['cases','Use Cases'],['privacy','Privacy'],['faq','FAQ']].map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join('');
+const sceneItems = [['key','Keys',12,25,-18,200,100],['wallet','Wallet',69,22,14,-145,130],['bag','Backpack',45,6,-7,0,170],['watch','Wristwatch',75,57,19,-165,-40],['bottle','Bottle',17,66,-15,167,-95],['audio','Earbuds',49,76,8,-20,-175]];
+function scene(final = false){
+  return '<div class="scene" aria-hidden="true" data-scene="'+(final?'return':'hero')+'"><div class="stage"><div class="orbit"></div><div class="orbit second"></div><div class="crate">'+icon('check')+'</div>'+sceneItems.filter((_,i)=>!final||i===0).map(([key,label,x,y,r,dx,dy],i)=>'<div class="float-item" style="left:'+x+'%;top:'+y+'%;--r:'+r+'deg;--dx:'+dx+'%;--dy:'+dy+'%;--delay:-'+i*.16+'s">'+icon(key)+'<span>'+label+'</span></div>').join('')+'</div><span class="scene-label">'+(final?'Return recorded':'Custody in motion')+'</span></div>';
+}
+function heading(label,title,description=''){
+  return '<div class="section-title"><div class="eyebrow">'+label+'</div><h2>'+title+'</h2>'+(description?'<p>'+description+'</p>':'')+'</div>';
+}
+const faqs = [
+ ['What is FindFold?','A lost-and-found register that tracks where items are stored, who claimed them and when they were returned.'],
+ ['Who can use FindFold?','Reception teams, security desks, schools, offices, apartment societies and anyone who manages found belongings.'],
+ ['Is FindFold free?','Yes. FindFold Local includes multiple workspaces, reports, photographs and backup tools for free.'],
+ ['Where is my data stored?','Records live in LocalStorage and photographs in IndexedDB in the browser profile you are using.'],
+ ['Can I manage multiple locations?','Yes. Create separate workspaces for locations or teams, and switch between them in the app. Workspaces provide organizational separation within the browser profile.'],
+ ['Can I export my records?','Yes. Export items and reports as CSV or download a JSON backup with activity, settings and photographs.'],
+ ['Can multiple people collaborate?','People can use the same browser profile in turn. There are no individual accounts or live sharing across devices.'],
+ ['What happens if I clear browser data?','Your workspaces, records and photos can be removed. Keep a JSON backup somewhere you can access later.'],
+ ['Can I restore a backup?','Yes. Settings lets you preview a JSON backup and then merge it with your records or replace them.']
+];
+const privacyCopy = '<p>Records live in this browser. FindFold adds no advertising trackers and makes no automatic cloud uploads. You can export or delete your data at any time.</p><p>LocalStorage is unencrypted. Anyone with access to the browser profile can access its records. Clearing browser data can remove records and photos. Keep regular JSON backups in a safe location.</p>';
+const useCases = [
+ ['Apartment societies','Register keys at the gate, store them in a numbered locker and ask the resident to describe the keyring before collection.'],
+ ['Schools','Photograph a backpack, record where it was found and have reception confirm the owner can describe it before pickup.'],
+ ['Offices','Register earbuds at the front desk, record a claim from an employee and log which staff member handed them over.'],
+ ['Clubs','Log a water bottle after a session, assign it to a shelf and use age filters to review unclaimed items.'],
+ ['Hotels','Record a wallet from a guest room, keep verification notes private and capture handoff details when a guest collects it.'],
+ ['Event venues','Separate registers by venue, label storage locations and export a shift’s records for internal review.']
+];
+const features = [
+ ['Smart item register','Track items from discovery to collection.',['FF-024','Black wallet','Found']],
+ ['Multiple workspaces','Keep each location’s records together.',['Oak House','Cedar Hall']],
+ ['Instant search','Find items by name, ID or location.',['Search: keys','1 result']],
+ ['Custody tracking','See the status and local handoff history.',['Found','Claimed','Returned']],
+ ['Item photographs','Save a reference photo in this browser.',['Photo preview','Stored locally']],
+ ['Private notes','Keep verification details in the item record.',['Staff note','Verification']],
+ ['CSV export','Take a spreadsheet-ready copy of your records.',['item ID','status','.csv']],
+ ['Backup and restore','Carry workspaces and photos in a JSON backup.',['Preview','Merge','Replace']],
+ ['Offline data management','Use the saved HTML and local register offline.',['Browser storage','Available offline']],
+ ['Dark mode','Set light, dark or follow your system.',['Light','Dark','System']]
+];
+function renderLanding(){
+  $('#landing').innerHTML = '<header class="topbar">'+brand+'<nav id="landing-links" class="toplinks" aria-label="Product">'+links+'<button type="button" class="btn ghost mobile-menu" data-act="demo">Explore Demo</button></nav><div class="row">'+themeButton+button('Explore Demo','demo','nav-demo ghost')+'<button type="button" class="btn primary" id="get-started" data-act="start">Get Started</button>'+'<button type="button" class="btn icononly mobile-menu" data-act="menu" aria-controls="landing-links" aria-expanded="false" aria-label="Open navigation">'+icon('menu')+'</button></div></header>'+
+  '<main id="home" tabindex="-1"><section class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy reveal"><div class="eyebrow">The lost &amp; found register</div><h1>Lost something?<span>Give it a way home.</span></h1><p>The smarter way to register, organize, track and return lost belongings.</p><div class="row">'+button('Create Your Workspace','start','primary')+button('Explore Interactive Demo','demo','ghost')+'</div></div>'+scene()+'</div><div class="hero-strip"><span>'+icon('lock')+' Stored in your browser</span><span>'+icon('grid')+' Multiple local workspaces</span><span>'+icon('check')+' Free to use</span></div></div></section>'+
+  '<section class="section"><div class="wrap">'+heading('The lost & found desk','Lost items shouldn’t become forgotten items.','Keep discovery, storage, verification and the final handoff in one register.')+'<div class="problem-grid">'+[['box','Overflowing cupboards'],['paper','Paper registers'],['message','Unanswered messages'],['clock','Unclaimed belongings'],['tag','Missing handoff records']].map(([ico,title],i)=>'<article class="tile reveal" style="--stagger:'+i*65+'ms">'+icon(ico)+'<h3>'+title+'</h3></article>').join('')+'</div></div></section>'+
+  '<section class="section alt" id="product"><div class="wrap">'+heading('Product preview','A place for every found thing.','Search the illustrative register below or open the interactive demo to try the complete workspace.')+'<div class="browser-wrap"><div class="browser"><div class="browser-top"><i aria-hidden="true"></i><strong>FindFold workspace</strong><span class="badge">Illustrative data</span></div><div class="preview-inner"><aside class="preview-side"><label class="field">Workspace<select id="preview-work"><option>Oak House</option><option>Cedar Hall</option></select></label><p class="muted small" style="margin-top:15px">Overview<br>All items<br>Activity</p></aside><div class="preview-main"><div class="row between"><h3>Found belongings</h3><label class="field"><span class="small">Search preview</span><input id="preview-search" type="search" placeholder="Try ‘wallet’"></label></div><div id="preview-results"></div></div></div></div></div><div class="row" style="margin-top:24px">'+button('Open Interactive Demo','demo','primary')+'</div></div></section>'+
+  '<section class="section" id="how"><div class="wrap">'+heading('How it works','From found to returned.')+'<div class="steps">'+[['search','Discover','Register an item found at your premises.'],['box','Organize','Record its location, category and storage details.'],['lock','Verify','Review ownership claims privately.'],['check','Return','Record a successful handoff and close the case.']].map(([ico,title,copy],i)=>'<article class="step reveal" style="--stagger:'+i*80+'ms"><span class="step-no">0'+(i+1)+'</span>'+icon(ico)+'<h3>'+title+'</h3><p>'+copy+'</p></article>').join('')+'</div></div></section>'+
+  '<section class="section alt"><div class="wrap">'+heading('Features','Everything the front desk needs.')+'<div class="bento">'+features.map(([title,copy,mini],i)=>'<article class="tile reveal" style="--stagger:'+i%4*65+'ms"><div class="mini" aria-hidden="true">'+mini.map(label=>'<span>'+label+'</span>').join('')+'</div><h3>'+title+'</h3><p>'+copy+'</p></article>').join('')+'</div></div></section>'+
+  '<section class="section" id="cases"><div class="wrap">'+heading('Use cases','Built for places we share.','Open a use case to see how a team can handle a found item.')+'<div class="cases">'+useCases.map(([title,copy])=>'<details class="case reveal"><summary>'+title+'</summary><p>'+copy+'</p></details>').join('')+'</div></div></section>'+
+  '<section class="section alt" id="privacy"><div class="wrap privacy-grid"><div>'+heading('Privacy','Your belongings. Your records. Your control.')+'</div><div class="panel">'+privacyCopy+'<p>No account is required. Back up your records before changing browsers or devices.</p></div></div></section>'+
+  '<section class="section" id="pricing"><div class="wrap"><article class="panel pricing"><div class="eyebrow">Pricing</div><h2>FindFold Local</h2><div class="price">Free</div><ul>'+['Multiple local workspaces','Item management','Search and filters','CSV export','JSON backup and restore','Local photograph storage'].map(value=>'<li>'+value+'</li>').join('')+'</ul><div>'+button('Create Your Workspace','start','primary')+'</div></article></div></section>'+
+  '<section class="section alt" id="faq"><div class="wrap faq">'+heading('Help','Frequently asked questions')+faqs.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</div></section>'+
+  '<section class="section final-cta"><div class="wrap final-layout"><div><div class="eyebrow">Every lost thing deserves a way home</div><h2>Small things.<br>Meaningful returns.</h2>'+button('Create Your Free Workspace','start','primary')+'</div>'+scene(true)+'</div></section></main>'+
+  '<footer class="footer"><div class="wrap row between">'+brand+'<nav class="row" aria-label="Footer"><a href="#product">Product</a><a href="#privacy">Privacy</a><a href="#home">About FindFold</a><a href="#faq">Help and FAQ</a></nav><label class="field">Theme<select data-theme-select>'+themeOptions()+'</select></label><small class="muted">© '+new Date().getFullYear()+' FindFold</small></div></footer>';
+  renderPreview();
+}
+function renderPreview(){
+  const items=$('#preview-work').selectedIndex?demoItems.slice(3):demoItems.slice(0,3);
+  const query=$('#preview-search').value.trim().toLowerCase();
+  const shown=items.filter(item=>[item.name,item.category,item.location].some(value=>value.toLowerCase().includes(query)));
+  $('#preview-results').innerHTML='<p class="muted small" style="margin-bottom:9px"><strong data-count="'+items.length+'">'+items.length+'</strong> registered · <strong data-count="'+items.filter(i=>i.status==='Returned').length+'">'+items.filter(i=>i.status==='Returned').length+'</strong> returned</p>'+
+    (shown.length?'<div class="preview-items">'+shown.map(item=>'<div class="preview-item"><div class="item-art">'+icon(categoryIcon[item.category])+'</div><strong class="small">'+item.name+'</strong>'+badge(item.status)+'</div>').join('')+'</div>':'<div class="empty">No illustrative items match.</div>')+
+    '<p class="small muted" style="margin-top:12px">Recent activity · '+(items.find(item=>item.status==='Returned')?.name || items[0].name)+' returned</p>';
+}
+
+
+const KEY='findfold.local.v1', DB='findfold.photos.v1', MAX_PHOTO=5*1024*1024, MAX_BACKUP=75*1024*1024;
+const defaults=()=>({theme:'system',date:'local',view:'grid',active:''});
+const emptyStore=()=>({workspaces:[],items:[],activity:[],settings:defaults()});
+let state=emptyStore(), rawState=null, storageIssue='', database, busy=false, toastTimer;
+let mode='landing', page='Overview', filters={}, reportDates={}, onboarding=null, restoreDraft=null;
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), systemDark=matchMedia('(prefers-color-scheme: dark)');
+const uid=()=>globalThis.crypto?.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+const now=()=>new Date().toISOString();
+function notify(message){$('#toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',5000)}
+function readState(){
+  const raw=localStorage.getItem(KEY);
+  if(!raw) return {data:emptyStore(),raw};
+  const data=JSON.parse(raw);
+  if(!Array.isArray(data.workspaces)||!Array.isArray(data.items)||!Array.isArray(data.activity)||!data.settings) throw Error('Stored records could not be read.');
+  return {data,raw};
+}
+function loadState(){
+  try{const result=readState();state=result.data;rawState=result.raw;storageIssue=''}
+  catch(error){storageIssue='Browser records are unavailable. Check browser storage permissions or use Settings to inspect storage.'}
+}
+function commit(next, expected=rawState){
+  if(storageIssue) throw Error(storageIssue);
+  try{
+    if(localStorage.getItem(KEY)!==expected) throw Error('Records changed in another tab. Reopen this form and try again.');
+    const raw=JSON.stringify(next);
+    localStorage.setItem(KEY,raw);
+    state=next;rawState=raw;
+  }catch(error){
+    if(error.name==='QuotaExceededError') throw Error('Browser storage is full. Back up your records and free space before trying again.');
+    if(error.name==='SecurityError') throw Error('This browser blocked access to local storage.');
+    throw error;
+  }
+}
+function change(mutator){const next=structuredClone(state);mutator(next);commit(next)}
+function track(next,workspaceId,action,item=null,from='',to=''){
+  next.activity.unshift({id:uid(),workspaceId,action,itemId:item?.id||'',label:item?.name||'',at:now(),from,to});
+}
+function photoDB(){
+  if(!database) database=new Promise((resolve,reject)=>{
+    if(!globalThis.indexedDB){reject(Error('Photograph storage is unavailable in this browser.'));return}
+    const request=indexedDB.open(DB,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('photos');
+    request.onsuccess=()=>{request.result.onversionchange=()=>{request.result.close();database=null};resolve(request.result)};
+    request.onerror=()=>reject(Error('Could not open local photograph storage.'));
+    request.onblocked=()=>reject(Error('Close other FindFold tabs and try again.'));
+  }).catch(error=>{database=null;throw error});
+  return database;
+}
+async function photoTx(mode, operation){
+  const db=await photoDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('photos',mode), result=operation(tx.objectStore('photos'));
+    tx.oncomplete=()=>resolve(result?.result);
+    tx.onabort=tx.onerror=()=>reject(Error(tx.error?.name==='QuotaExceededError'?'Photograph storage is full.':'Could not access local photographs.'));
+  });
+}
+const getPhoto=key=>photoTx('readonly',store=>store.get(key));
+const deletePhotos=keys=>keys.length?photoTx('readwrite',store=>{for(const key of new Set(keys))store.delete(key)}):Promise.resolve();
+async function cleanupPhotos(keys){
+  try{
+    const live=new Set(readState().data.items.map(item=>item.photo));
+    await deletePhotos(keys.filter(key=>key&&!live.has(key)));
+  }catch{notify('Records saved. Some unused photographs could not be removed.')}
+}
+const photoUrls=new Map();
+function hydratePhotos(root){
+  for(const target of $$('[data-photo]',root)){
+    const key=target.dataset.photo;
+    target.classList.add('photo-loading');
+    const show=url=>{if(!target.isConnected)return;const image=document.createElement('img');image.src=url;image.alt=target.dataset.alt||'';image.loading='lazy';if(target.classList.contains('photo-frame'))image.className='dialog-photo';target.replaceChildren(image)};
+    if(!photoUrls.has(key)) photoUrls.set(key,getPhoto(key).then(blob=>blob instanceof Blob?URL.createObjectURL(blob):'').catch(()=>''));
+    photoUrls.get(key).then(url=>{target.classList.remove('photo-loading');if(url)show(url);else if(target.classList.contains('photo-frame'))target.textContent='Saved photograph unavailable.'});
+  }
+}
+function forgetPhotos(keys){for(const key of keys){photoUrls.get(key)?.then(url=>{if(url)URL.revokeObjectURL(url)});photoUrls.delete(key)}}
+const photoTypes=['image/jpeg','image/png','image/webp','image/gif'];
+async function validatePhoto(blob){
+  if(!(blob instanceof Blob)||!photoTypes.includes(blob.type)||!blob.size||blob.size>MAX_PHOTO) throw Error('Choose a JPEG, PNG, WebP or GIF image up to 5 MB.');
+  const bytes=new Uint8Array(await blob.slice(0,12).arrayBuffer());
+  const start=(...signature)=>signature.every((value,index)=>bytes[index]===value);
+  const type=blob.type;
+  if(!(type==='image/jpeg'&&start(255,216,255)||type==='image/png'&&start(137,80,78,71,13,10,26,10)||type==='image/gif'&&start(71,73,70,56)||type==='image/webp'&&start(82,73,70,70)&&String.fromCharCode(...bytes.slice(8))==='WEBP')) throw Error('The photograph contents do not match its file type.');
+  try{const image=await createImageBitmap(blob);const good=image.width>0&&image.height>0&&image.width*image.height<=40000000;image.close();if(!good)throw Error()}
+  catch{throw Error('Could not decode the photograph, or its dimensions exceed 40 megapixels.')}
+  return blob;
+}
+const datePattern=/^\d{4}-\d{2}-\d{2}$/;
+const timePattern=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+function validDate(date){return datePattern.test(date)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date}
+const validInstant=value=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString()===value;
+const str=(obj,key,max,required=false)=>{const v=obj?.[key]??'';if(typeof v!=='string'||v.length>max||(required&&!v.trim()))throw Error('Invalid '+key+' in backup.');return v};
+const idText=(obj,key,required=true)=>{const v=str(obj,key,85,required);if(v&&!/^[a-zA-Z0-9_-]+$/.test(v))throw Error('Invalid identifier in backup.');return v};
+const choice=(obj,key,values)=>{const value=str(obj,key,50,true);if(!values.includes(value))throw Error('Invalid '+key+' in backup.');return value};
+const workspaceShape={name:80,location:120,description:500,color:7,icon:15,org:35};
+const itemShape={name:100,category:40,description:2000,color:70,foundDate:10,foundTime:5,location:150,storage:150,foundBy:100,condition:20,notes:2000,status:15,created:24,updated:24,claimant:100,contact:150,claimDate:10,verify:2000,returnDate:10,returnTime:5,staff:100,ack:200,returnNotes:2000};
+const object=(value)=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+function uniqueRows(rows,key,label){
+  const ids=new Set(rows.map(row=>row[key]));
+  if(ids.size!==rows.length)throw Error('Duplicate '+label+' IDs in the backup.');
+  return ids;
+}
+function validateCustody(item){
+  if(!validDate(item.foundDate)||!timePattern.test(item.foundTime))throw Error('Enter a valid found date and time.');
+  if(item.claimDate&&(!validDate(item.claimDate)||item.claimDate<item.foundDate))throw Error('Claim date must be on or after the found date.');
+  if(item.status==='Claimed'&&!item.claimDate)throw Error('Enter a claim date.');
+  if(item.status==='Returned'&&(!validDate(item.returnDate)||!timePattern.test(item.returnTime)||!item.staff.trim()))throw Error('Enter the return date, time and handoff staff member.');
+  if(item.returnDate&&(!validDate(item.returnDate)||!timePattern.test(item.returnTime)||item.returnDate<(item.claimDate||item.foundDate)||item.returnDate+'T'+item.returnTime<item.foundDate+'T'+item.foundTime))throw Error('Return must be on or after discovery and claim.');
+}
+async function parseBackup(data){
+  if(!object(data)||data.schemaVersion!==1||!validInstant(data.exportedAt)||!object(data.settings))throw Error('This file is not a supported FindFold backup.');
+  for(const key of ['workspaces','items','activity','photos'])if(!Array.isArray(data[key])||data[key].some(row=>!object(row)))throw Error('Invalid '+key+' records in backup.');
+  const workspaces=data.workspaces.map(row=>{
+    const w={id:idText(row,'id')};
+    if(w.id.toLowerCase()==='demo')throw Error('Illustrative demo records cannot be imported.');
+    for(const [key,max] of Object.entries(workspaceShape))w[key]=str(row,key,max,key==='name');
+    if(!/^#[0-9a-f]{6}$/i.test(w.color)||!Object.hasOwn(workspaceIcons,w.icon)||!orgs.includes(w.org))throw Error('Invalid workspace settings.');
+    return w;
+  });
+  const workspaceIds=uniqueRows(workspaces,'id','workspace');
+  const items=data.items.map(row=>{
+    const item={id:idText(row,'id'),workspaceId:idText(row,'workspaceId'),photo:idText(row,'photo',false)};
+    if(item.id.toUpperCase().startsWith('DEMO-')||!workspaceIds.has(item.workspaceId))throw Error('Item belongs to an invalid workspace.');
+    for(const [key,max] of Object.entries(itemShape))item[key]=str(row,key,max,['name','location','storage'].includes(key));
+    if(!statuses.includes(item.status)||!categories.includes(item.category)||!conditions.includes(item.condition)||!validInstant(item.created)||!validInstant(item.updated))throw Error('Invalid item metadata.');
+    validateCustody(item);
+    return item;
+  });
+  uniqueRows(items,'id','item');
+  const activity=data.activity.map(row=>{
+    const a={id:idText(row,'id'),workspaceId:idText(row,'workspaceId',false),itemId:idText(row,'itemId',false),action:str(row,'action',65,true),label:str(row,'label',100),at:str(row,'at',24,true),from:str(row,'from',15),to:str(row,'to',15)};
+    if(a.workspaceId&& !workspaceIds.has(a.workspaceId)||!validInstant(a.at)||[a.from,a.to].some(value=>value&&!statuses.includes(value))||a.itemId.toUpperCase().startsWith('DEMO-'))throw Error('Invalid activity record.');
+    return a;
+  });
+  uniqueRows(activity,'id','activity');
+  const s=data.settings, settings={theme:choice(s,'theme',['system','light','dark']),date:choice(s,'date',['local','iso','long']),view:choice(s,'view',['grid','list','table']),active:idText(s,'active',false)};
+  if(settings.active&&!workspaceIds.has(settings.active))throw Error('Invalid active workspace.');
+  const photos=new Map(), referenced=new Set(items.map(item=>item.photo).filter(Boolean));
+  for(const row of data.photos){
+    const id=idText(row,'id');
+    if(photos.has(id)||!referenced.has(id))throw Error('Duplicate or unused photograph in backup.');
+    const value=str(row,'data',Math.ceil(MAX_PHOTO/3)*4+40,true);
+    const parts=/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+    if(!parts)throw Error('Invalid photograph encoding in backup.');
+    const decoded=Uint8Array.from(atob(parts[2]),char=>char.charCodeAt(0));
+    photos.set(id,await validatePhoto(new Blob([decoded],{type:parts[1]})));
+  }
+  if(photos.size!==referenced.size)throw Error('A referenced photograph is missing from the backup.');
+  return {workspaces,items,activity,settings,photos};
+}
+function merged(current,incoming,replace){
+  if(replace)return {workspaces:incoming.workspaces,items:incoming.items,activity:incoming.activity,settings:incoming.settings};
+  const next=structuredClone(current);
+  const mergeIds=(target,source,generator,remap)=>{
+    const used=new Set(target.map(row=>row.id)),mapping=new Map();
+    for(const original of source){
+      const row={...original};while(used.has(row.id))row.id=generator();
+      mapping.set(original.id,row.id);used.add(row.id);
+      target.push(remap?remap(row):row);
+    }
+    return mapping;
+  };
+  const ws=mergeIds(next.workspaces,incoming.workspaces,uid);
+  const items=mergeIds(next.items,incoming.items,makeItemId,row=>({...row,workspaceId:ws.get(row.workspaceId)}));
+  const unresolved=new Map();
+  const occupied=new Set(next.items.map(item=>item.id));
+  for(const a of incoming.activity){
+    if(!a.itemId||items.has(a.itemId)||unresolved.has(a.itemId))continue;
+    let id=a.itemId;while(occupied.has(id))id=makeItemId();
+    occupied.add(id);unresolved.set(a.itemId,id);
+  }
+  mergeIds(next.activity,incoming.activity,uid,row=>({...row,workspaceId:ws.get(row.workspaceId)||'',itemId:items.get(row.itemId)||unresolved.get(row.itemId)||''}));
+  if(!next.settings.active)next.settings.active=ws.get(incoming.settings.active)||next.workspaces[0]?.id||'';
+  return next;
+}
+function download(content,type,name){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function toData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read a saved photograph.'));reader.readAsDataURL(blob)})}
+async function backup(scope){
+  const current=state, id=activeWorkspace()?.id;
+  const workspaces=scope?current.workspaces.filter(w=>w.id===id):current.workspaces;
+  const items=scope?current.items.filter(item=>item.workspaceId===id):current.items;
+  const activity=scope?current.activity.filter(a=>a.workspaceId===id):current.activity;
+  const settings={...current.settings,active:scope?(id||''):current.settings.active};
+  const photos=[];
+  for(const key of new Set(items.map(item=>item.photo).filter(Boolean))){
+    const blob=await getPhoto(key);if(!blob)throw Error('A photograph is unavailable. The backup could not be created.');
+    photos.push({id:key,data:await toData(blob)});
+  }
+  const json=JSON.stringify({schemaVersion:1,exportedAt:now(),workspaces,items,activity,settings,photos});
+  if(new Blob([json]).size>MAX_BACKUP)throw Error('This backup exceeds 75 MB. Export individual workspaces instead.');
+  download(json,'application/json','findfold-'+(scope?'workspace':'backup')+'-'+localDay()+'.json');
+  notify('Backup downloaded.');
+}
+const csvCell=value=>{
+  let s=String(value??'');
+  if(/^[\t\r\n]|^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+};
+function csv(rows,name){download('\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=UTF-8','findfold-'+name+'-'+localDay()+'.csv')}
+function makeItemId(){return 'FF-'+uid().replaceAll('-','').toUpperCase()}
+
+
+const pages={Overview:'grid','All Items':'box',Found:'search',Claimed:'tag',Returned:'check',Activity:'activity',Reports:'chart',Settings:'settings'};
+const activeWorkspace=()=>state.workspaces.find(w=>w.id===state.settings.active)||state.workspaces[0];
+const workspaceItems=()=>mode==='demo'?demoItems:state.items.filter(item=>item.workspaceId===activeWorkspace()?.id);
+const workspaceActivity=()=>mode==='demo'?demoActivity:state.activity.filter(a=>!a.workspaceId||a.workspaceId===activeWorkspace()?.id).toSorted((a,b)=>b.at.localeCompare(a.at));
+const dateTime=value=>value?formatDay(localDay(new Date(value)))+' · '+new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'—';
+function formatDay(value){
+  if(!value)return '—';
+  const date=new Date(value+'T12:00:00');
+  if(state.settings.date==='iso')return value;
+  return date.toLocaleDateString(undefined,state.settings.date==='long'?{year:'numeric',month:'long',day:'numeric'}:undefined);
+}
+const age=item=>Math.max(0,Math.floor((Date.parse(localDay())-Date.parse(item.foundDate))/86400000));
+const buttonItem=(label,action,id,cls='')=>'<button type="button" class="btn '+cls+'" data-act="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';
+const field=(label,control,wide=false)=>'<label class="field'+(wide?' wide':'')+'">'+label+control+'</label>';
+const option=(value,label,selected)=>'<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>';
+const select=(name,values,selected,label='')=>'<select name="'+name+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+values.map(v=>Array.isArray(v)?option(v[0],v[1],selected):option(v,v,selected)).join('')+'</select>';
+const input=(name,type='text',value='',attrs='')=>'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'>';
+const textarea=(name,value,max=2000)=>'<textarea name="'+name+'" maxlength="'+max+'">'+esc(value)+'</textarea>';
+const themeOptions=()=>[['system','System'],['light','Light'],['dark','Dark']].map(([v,t])=>option(v,t,state.settings.theme)).join('');
+function useTheme(){
+  document.documentElement.dataset.theme=state.settings.theme==='system'?(systemDark.matches?'dark':'light'):state.settings.theme;
+  for(const el of $$('[data-theme-select]'))el.value=state.settings.theme;
+}
+function setTheme(theme){
+  if(!['light','dark','system'].includes(theme)||state.settings.theme===theme)return;
+  try{change(next=>next.settings.theme=theme);useTheme()}
+  catch(error){notify(error.message);useTheme()}
+}
+function workspaceSelect(){
+  return '<select class="work-select" aria-label="Switch workspace" data-workspace>'+
+    (mode==='demo'?option('demo','Illustrative demo','demo'):'')+
+    state.workspaces.map(w=>option(w.id,w.name,mode==='demo'?'demo':activeWorkspace()?.id)).join('')+
+    option('+','＋ New workspace','')+'</select>';
+}
+function navLink(label){
+  const dest=label==='Items'?'All Items':label;
+  return '<button type="button" class="nav-btn" data-act="page" data-id="'+dest+'"'+(page===dest||label==='Items'&&statuses.includes(page)?' aria-current="page"':'')+'>'+icon(pages[dest])+label+'</button>';
+}
+const empty=text=>'<div class="empty">'+text+'</div>';
+const itemName=item=>'<button type="button" class="item-name" data-act="item" data-id="'+esc(item.id)+'">'+esc(item.name)+'</button>';
+const art=item=>'<div class="item-art"'+(item.photo?' data-photo="'+esc(item.photo)+'"':'')+'>'+icon(categoryIcon[item.category]||'box')+'</div>';
+function listItems(items, message='No items to show.'){
+  return items.length?'<div class="item-list">'+items.map(item=>'<div class="item-row"><div class="row">'+art(item)+'<div>'+itemName(item)+'<div class="small muted">'+esc(item.storage)+' · '+esc(formatDay(item.foundDate))+'</div></div></div>'+badge(item.status)+'</div>').join('')+'</div>':empty(message);
+}
+function activityList(rows){
+  return rows.length?'<ul class="activity">'+rows.map(a=>'<li><strong>'+esc(a.action)+'</strong>'+(a.label?' · '+esc(a.label):'')+'<div class="small muted">'+esc(dateTime(a.at))+(a.itemId?' · '+esc(a.itemId):'')+(a.to?' · '+esc(a.from?a.from+' → '+a.to:a.to):'')+'</div></li>').join('')+'</ul>':empty('No activity recorded.');
+}
+function metrics(items){
+  const returned=items.filter(i=>i.status==='Returned').length;
+  const values=[['Total registered',items.length],['Currently found',items.filter(i=>i.status==='Found').length],['Claimed',items.filter(i=>i.status==='Claimed').length],['Returned',returned],['Unclaimed over 30 days',items.filter(i=>i.status==='Found'&&age(i)>30).length],['Return rate',items.length?(returned/items.length*100).toFixed(1)+'%':'—']];
+  return '<div class="metrics">'+values.map(([label,value])=>'<div class="metric"><div class="small muted">'+label+'</div><strong>'+value+'</strong></div>').join('')+'</div>';
+}
+const panel=(title,content)=>'<section class="panel"><h2>'+title+'</h2>'+content+'</section>';
+function tally(items,key){
+  const m=new Map();for(const item of items){const label=item[key]||'Unspecified';m.set(label,(m.get(label)||0)+1)}
+  return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+function bars(pairs){
+  if(!pairs.some(([,count])=>count))return empty('No records in this period.');
+  const max=Math.max(...pairs.map(([,count])=>count));
+  return '<div class="chart">'+pairs.map(([key,count])=>'<div class="bar-row"><span>'+esc(key)+'</span><div class="track" aria-hidden="true"><i style="width:'+count/max*100+'%"></i></div><strong>'+count+'</strong></div>').join('')+'</div>';
+}
+const inRange=(value,range)=>!!value&&(!range.from||value>=range.from)&&(!range.to||value<=range.to);
+function monthSeries(items,range={}){
+  const buckets=new Map();
+  const end=range.to||localDay(), d=new Date(end.slice(0,7)+'-01T12:00:00');
+  if(!range.from){for(let i=0;i<6;i++){const key=localDay(d).slice(0,7);buckets.set(key,[0,0]);d.setMonth(d.getMonth()-1)}}
+  else {const start=range.from.slice(0,7);while(localDay(d).slice(0,7)>=start&&buckets.size<12){buckets.set(localDay(d).slice(0,7),[0,0]);d.setMonth(d.getMonth()-1)}}
+  for(const item of items){
+    if(inRange(item.foundDate,range)){const v=buckets.get(item.foundDate.slice(0,7));if(v)v[0]++}
+    if(item.status==='Returned'&&inRange(item.returnDate,range)){const v=buckets.get(item.returnDate.slice(0,7));if(v)v[1]++}
+  }
+  return [...buckets].reverse();
+}
+function monthsChart(series){
+  if(!series.length)return empty('No months in this date range.');
+  const max=Math.max(1,...series.flatMap(([,values])=>values));
+  return '<div class="months">'+series.map(([month,[found,returned]])=>{
+    const label=new Date(month+'-01T12:00:00').toLocaleDateString(undefined,{month:'short',year:'2-digit'});
+    return '<div class="month" role="img" title="'+esc(label)+' · '+found+' found · '+returned+' returned" aria-label="'+esc(label)+' · '+found+' found · '+returned+' returned"><div class="columns"><i style="height:'+found/max*100+'%"></i><i style="height:'+returned/max*100+'%"></i></div>'+esc(label)+'</div>';
+  }).join('')+'</div><div class="legend"><span><i></i>Found registrations</span><span><i></i>Recorded returns</span></div>';
+}
+function overview(){
+  const items=workspaceItems(), recent=items.toSorted((a,b)=>b.created.localeCompare(a.created)).slice(0,5);
+  return metrics(items)+'<div class="dash-grid">'+
+  panel('Recent items',listItems(recent))+panel('Recent activity',activityList(workspaceActivity().slice(0,5)))+
+  panel('Monthly found and returned',monthsChart(monthSeries(items)))+panel('Category distribution',bars(tally(items,'category')))+
+  panel('Awaiting collection',listItems(items.filter(i=>i.status==='Claimed').slice(0,5),'No claimed items awaiting pickup.'))+
+  panel('Old unclaimed items',listItems(items.filter(i=>i.status==='Found'&&age(i)>30).toSorted((a,b)=>age(b)-age(a)).slice(0,5),'No unclaimed items older than 30 days.'))+'</div>';
+}
+function selectedItems(){
+  const query=(filters.q||'').trim().toLowerCase(), status=statuses.includes(page)?page:filters.status;
+  const result=workspaceItems().filter(i=>
+    (!query||[i.name,i.id,i.category,i.description,i.location,i.storage].some(value=>value?.toLowerCase().includes(query)))&&
+    (!status||i.status===status)&&(!filters.category||i.category===filters.category)&&(!filters.condition||i.condition===filters.condition)&&
+    (!filters.storage||i.storage===filters.storage)&&inRange(i.foundDate,filters)&&
+    (!filters.age||(filters.age==='30'?age(i)>30:age(i)<=30)));
+  const compare={new:(a,b)=>b.foundDate.localeCompare(a.foundDate)||b.foundTime.localeCompare(a.foundTime)||b.created.localeCompare(a.created),old:(a,b)=>a.foundDate.localeCompare(b.foundDate)||a.foundTime.localeCompare(b.foundTime)||a.created.localeCompare(b.created),updated:(a,b)=>b.updated.localeCompare(a.updated),alpha:(a,b)=>a.name.localeCompare(b.name)};
+  return result.sort(compare[filters.sort]||compare.new);
+}
+function itemBrowser(){
+  const f=filters, storage=[...new Set(workspaceItems().map(item=>item.storage))].sort(), view=f.view||state.settings.view;
+  return '<section class="filterbox" aria-label="Find items"><div class="row">'+input('q','search',f.q,'class="search" placeholder="Search items, IDs or locations" aria-label="Search items" data-filter')+
+    field('Sort',select('sort',[['new','Newest first'],['old','Oldest first'],['updated','Recently updated'],['alpha','Alphabetical']],f.sort,'Sort items'))+
+    field('View',select('view',[['grid','Grid'],['list','List'],['table','Table']],view,'Item view'))+'</div>'+
+    '<div class="field-grid">'+
+    (page==='All Items'?field('Status',select('status',[['','All statuses'],...statuses],f.status)):'')+
+    field('Category',select('category',[['','All categories'],...categories],f.category))+
+    field('Condition',select('condition',[['','All conditions'],...conditions],f.condition))+
+    field('Storage location',select('storage',[['','All locations'],...storage],f.storage))+
+    field('Found from',input('from','date',f.from))+field('Found through',input('to','date',f.to))+
+    field('Age',select('age',[['','Any age'],['recent','30 days or newer'],['30','Over 30 days']],f.age))+'</div>'+
+    '<div class="row between"><span id="result-count" class="small muted" role="status"></span><div class="row">'+button('Clear filters','clear-filters')+button('Export results CSV','csv-items','','download')+'</div></div></section><div id="results"></div>';
+}
+function renderResults(){
+  const target=$('#results');if(!target)return;
+  const items=selectedItems(), view=filters.view||state.settings.view;
+  $('#result-count').textContent=items.length+' '+(items.length===1?'item':'items');
+  if(!items.length){target.innerHTML=empty('No items match. Clear the filters or register a found item.');return}
+  if(view==='list')target.innerHTML='<div class="panel">'+listItems(items)+'</div>';
+  else if(view==='table')target.innerHTML='<div class="panel table-wrap" tabindex="0" aria-label="Item results"><table><thead><tr>'+['Item','ID','Category','Found','Storage','Status'].map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+items.map(i=>'<tr><td>'+itemName(i)+'</td>'+[i.id,i.category,formatDay(i.foundDate),i.storage].map(value=>'<td>'+esc(value)+'</td>').join('')+'<td>'+badge(i.status)+'</td></tr>').join('')+'</tbody></table></div>';
+  else target.innerHTML='<div class="item-grid">'+items.map(i=>'<article class="item-card">'+art(i)+'<div class="row between">'+badge(i.status)+'<span class="small muted">'+esc(i.category)+'</span></div><h3>'+itemName(i)+'</h3><div class="small muted">'+esc(i.storage)+' · '+esc(formatDay(i.foundDate))+'</div></article>').join('')+'</div>';
+  hydratePhotos(target);
+}
+function reportData(){
+  const all=workspaceItems(), found=all.filter(i=>inRange(i.foundDate,reportDates)), returned=all.filter(i=>i.status==='Returned'&&inRange(i.returnDate,reportDates)), returnedFound=found.filter(i=>i.status==='Returned');
+  const avg=returned.length?returned.reduce((total,i)=>total+(Date.parse(i.returnDate+'T'+i.returnTime+'Z')-Date.parse(i.foundDate+'T'+i.foundTime+'Z'))/86400000,0)/returned.length:null;
+  const unclaimed=found.filter(i=>i.status==='Found');
+  const ages=[['0–7 days',unclaimed.filter(i=>age(i)<=7).length],['8–30 days',unclaimed.filter(i=>age(i)>7&&age(i)<=30).length],['Over 30 days',unclaimed.filter(i=>age(i)>30).length]];
+  const monthly=new Map(monthSeries([],reportDates));
+  for(const [entries,key,column] of [[found,'foundDate',0],[returned,'returnDate',1]]){
+    for(const item of entries){
+      const month=item[key].slice(0,7);
+      if(!monthly.has(month))monthly.set(month,[0,0]);
+      monthly.get(month)[column]++;
+    }
+  }
+  return {found,returned,rate:found.length?returnedFound.length/found.length*100:null,avg,ages,cats:tally(found,'category'),storage:tally(found,'storage'),monthly:[...monthly].sort((a,b)=>a[0].localeCompare(b[0]))};
+}
+function reports(){
+  const r=reportData();
+  return '<div class="filterbox" id="reports-filter"><div class="row">'+field('From',input('from','date',reportDates.from))+field('Through',input('to','date',reportDates.to))+button('Clear dates','clear-report')+button('Export report CSV','csv-report','','download')+'</div><p class="small muted">Found dates filter registrations and their return rate. Return dates filter handoffs and average return duration.</p></div>'+
+    (reportDates.from&&reportDates.to&&reportDates.from>reportDates.to?'<p class="error">Choose an end date on or after the start date.</p>':'')+
+    '<div class="metrics">'+[['Found registrations',r.found.length],['Recorded returns',r.returned.length],['Return rate',r.rate===null?'—':r.rate.toFixed(1)+'%'],['Average return duration',r.avg===null?'—':r.avg.toFixed(1)+' days']].map(([label,value])=>'<div class="metric"><div class="small muted">'+label+'</div><strong>'+value+'</strong></div>').join('')+'</div>'+
+    '<div class="report-grid">'+panel('Monthly found and returned',monthsChart(r.monthly.slice(-12))+'<p class="small muted">Chart shows up to 12 months. CSV includes all months with activity in the selected period.</p>')+panel('Category breakdown',bars(r.cats))+panel('Unclaimed item age',bars(r.ages))+panel('Items by storage location',bars(r.storage))+'</div>';
+}
+function settings(){
+  const w=activeWorkspace(), writable=mode==='real';
+  const size=new Blob([rawState||'']).size;
+  return '<div class="dash-grid">'+panel('Workspace management','<p class="muted">Workspaces organize records within this browser profile. Anyone who uses the profile can open them.</p><div class="row" style="margin-top:12px">'+button('New workspace','start','primary')+(writable&&w?button('Edit workspace','edit-work')+button('Delete workspace','delete-work','danger'):'')+'</div>')+
+    panel('Appearance','<div class="field-grid">'+field('Theme','<select data-theme-select>'+themeOptions()+'</select>')+field('Date format',select('date',[['local','Browser locale'],['iso','YYYY-MM-DD'],['long','Long date']],state.settings.date))+field('Default item view',select('view',[['grid','Grid'],['list','List'],['table','Table']],state.settings.view))+'</div>')+
+    panel('Backup and restore',mode==='demo'?'<p class="muted">Open a real workspace to back up or restore records.</p>':'<p class="muted">JSON backups include photographs. Backup files and CSV exports may include private staff notes and claimant details.</p><div class="row" style="margin-top:12px">'+button('Full JSON backup','backup','', 'download')+(w?button('Workspace JSON backup','backup-work')+button('Workspace items CSV','csv-work'):'')+button('Restore JSON','restore')+'</div>')+
+    panel('Local storage','<p class="muted">'+(mode==='demo'?'Illustrative records are held in memory.':(size/1024).toFixed(1)+' KB of structured records in LocalStorage. <span id="photo-usage" role="status">Photographs are stored separately.</span>')+'</p>'+(mode==='real'?'<div class="row" style="margin-top:12px">'+button('Delete all local data','clear-data','danger')+'</div>':''))+
+    panel('Privacy',privacyCopy)+panel('About FindFold','<p>Every lost thing deserves a way home.</p><p class="muted">FindFold Local · Backup schema version 1</p><div class="row" style="margin-top:12px">'+button('Help and FAQ','help')+button('Back to website','home')+'</div>')+'</div>';
+}
+async function showPhotoUsage(){
+  const target=$('#photo-usage');if(!target)return;
+  const keys=[...new Set(state.items.map(i=>i.photo).filter(Boolean))];
+  try{const blobs=await Promise.all(keys.map(getPhoto));const bytes=blobs.reduce((sum,b)=>sum+(b?.size||0),0);target.textContent=(bytes/1024).toFixed(1)+' KB in '+blobs.filter(Boolean).length+' referenced photographs.'}
+  catch{target.textContent='Photograph storage is unavailable.'}
+}
+function renderApp(){
+  const w=activeWorkspace(), demo=mode==='demo', itemsPage=page==='All Items'||statuses.includes(page);
+  const desc={Overview:'Item custody and handoffs at a glance.','All Items':'Search and manage the workspace register.',Found:'Registered items awaiting an owner.',Claimed:'Items awaiting collection.',Returned:'Items with a recorded handoff.',Activity:'Local activity history. Entries can be changed or removed with browser data.',Reports:'Trends calculated from this workspace’s records.',Settings:'Manage your workspace, preferences and backups.'};
+  const add=!demo&&!!w?button('Add Item','add','primary','plus'):'';
+  $('#app').innerHTML='<aside class="sidebar">'+brand+'<nav class="side-nav" aria-label="Workspace navigation">'+Object.keys(pages).map(navLink).join('')+'</nav><div class="side-bottom">'+workspaceSelect()+'<button class="nav-btn" data-act="help">'+icon('help')+'Help</button><button class="nav-btn" data-act="theme">'+icon('moon')+'Toggle theme</button><button class="nav-btn" data-act="home">'+icon('web')+'Back to website</button></div></aside>'+
+  '<div><header class="app-header">'+brand+'<div class="row small"><span style="color:'+esc(demo?'#10b981':w?.color||'#10b981')+'">'+icon(w?.icon||'box')+'</span><strong>'+esc(demo?'Demo workspace':w?.name||'FindFold Local')+'</strong></div>'+workspaceSelect()+'</header>'+
+  '<main class="content" id="app-main" tabindex="-1">'+(demo?'<div class="demo-banner row between"><span><strong>Read-only demo</strong> · Illustrative data</span>'+button('Create Your Workspace','start','primary')+'</div>':'')+
+  (storageIssue?'<p class="notice error">'+esc(storageIssue)+'</p>':'')+
+  '<div class="page-head"><div><h1>'+page+'</h1><p class="muted">'+desc[page]+'</p></div>'+((page==='Overview'||itemsPage)?add:'')+'</div>'+
+  (!w&&!demo&&page!=='Settings'?'<div class="panel stack"><h2>Create a workspace to get started</h2><div class="row">'+button('Create Workspace','start','primary')+button('Restore JSON','restore')+'</div></div>':
+  page==='Overview'?overview():itemsPage?itemBrowser():page==='Activity'?panel('Workspace activity',activityList(workspaceActivity())):page==='Reports'?reports():settings())+'</main></div>'+
+  '<nav class="mobile-nav" aria-label="Mobile workspace navigation">'+['Overview','Items','Activity','Reports','Settings'].map(navLink).join('')+'</nav>'+
+  (!demo&&w?button('Add Item','add','primary mobile-add','plus'):'');
+  if(itemsPage)renderResults();else hydratePhotos($('#app'));
+  if(page==='Settings')showPhotoUsage();
+}
+function showMode(next,nextPage='Overview',anchor=''){
+  mode=next;page=nextPage;filters={};reportDates={};
+  if(mode!=='landing'&&location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch{}}
+  if(mode==='landing')syncLandingAction();
+  $('#landing').hidden=mode!=='landing';$('#app').hidden=mode==='landing';
+  $('#skip').href=mode==='landing'?'#home':'#app-main';
+  if(mode!=='landing')renderApp();
+  const target=mode==='landing'?$('#home'):$('#app-main');
+  window.scrollTo({top:0,behavior:'instant'});
+  target?.focus({preventScroll:true});
+  if(anchor)requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView());
+}
+
+
+const dialog=$('#dialog'), body=$('#dialog-body');
+function modal(title,html,kind=''){
+  if(busy&&dialog.open)return;
+  $('#dialog-title').textContent=title;dialog.dataset.kind=kind;body.innerHTML=html;
+  if(!dialog.open)dialog.showModal();else dialog.scrollTop=0;
+  ($('[data-initial]',body)||$('input:not([type=hidden]),select,button',body)||$('[data-act=close]',dialog)).focus();
+  hydratePhotos(body);
+}
+function form(content,action,label,extra=''){
+  return '<form class="stack" data-form="'+action+'">'+content+'<p class="error" role="alert" data-error></p><div class="dialog-actions">'+extra+'<button class="btn primary" type="submit">'+label+'</button></div></form>';
+}
+const formError=(message)=>{const target=$('[data-error]',body);if(target)target.textContent=message;else notify(message)};
+function lock(locked){
+  busy=locked;dialog.setAttribute('aria-busy',String(locked));
+  for(const el of $$('button, input, select, textarea',dialog)){if(locked){if(!el.disabled){el.dataset.locked='';el.disabled=true}}else if(Object.hasOwn(el.dataset,'locked')){delete el.dataset.locked;el.disabled=false}}
+}
+let permissionAction=null;
+function confirmAction(title,description,caption,fn){
+  permissionAction=fn;
+  modal(title,'<p>'+description+'</p><p class="error" role="alert" data-error></p><div class="dialog-actions">'+button('Cancel','close')+button(caption,'confirmed','danger')+'</div>');
+}
+function start(){
+  onboarding={step:1,org:orgs[0],name:'',location:'',description:'',color:'#10b981',icon:'box'};
+  showOnboarding();
+}
+function workFields(w){
+  return '<div class="field-grid">'+field('Workspace name',input('name','text',w.name,'required maxlength="80" autocomplete="organization"'),true)+
+    field('Location (optional)',input('location','text',w.location,'maxlength="120"'),true)+field('Description (optional)',textarea('description',w.description,500),true)+
+    field('Workspace colour',input('color','color',w.color,'required'))+field('Workspace icon',select('icon',Object.entries(workspaceIcons),w.icon))+'</div>';
+}
+function showOnboarding(){
+  const w=onboarding;
+  const footer=w.step>1?button('Back','onboard-back'):'';
+  const step='<p class="eyebrow">Step '+w.step+' of 4</p>';
+  if(w.step===1){modal('Welcome to FindFold',form(step+'<p>Create your lost-and-found register. Workspaces and photos stay in this browser, and you can back them up from Settings.</p>','onboard','Continue',button('Restore a backup','restore')));return}
+  if(w.step===2){modal('Organization type',form(step+field('Choose an organization type',select('org',orgs,w.org)),'onboard','Continue',footer));return}
+  if(w.step===3){modal('Workspace details',form(step+workFields(w),'onboard','Review workspace',footer));return}
+  modal('Create Workspace',form(step+'<div class="notice">'+icon(w.icon)+' <strong>'+esc(w.name)+'</strong><br>'+esc(w.org)+(w.location?' · '+esc(w.location):'')+'</div><p>FindFold will open your dashboard as soon as the workspace is created.</p>','onboard','Create Workspace',footer));
+}
+function workData(values){
+  const out={};
+  for(const key of Object.keys(workspaceShape))out[key]=String(values[key]??'').trim();
+  if(!out.name||out.name.length>80||!orgs.includes(out.org)||!Object.hasOwn(workspaceIcons,out.icon)||!/^#[\da-f]{6}$/i.test(out.color))throw Error('Enter a workspace name and choose valid workspace details.');
+  return out;
+}
+function openWorkEdit(){
+  const work=activeWorkspace();if(!work||mode!=='real')return;
+  modal('Edit workspace',form(field('Organization type',select('org',orgs,work.org))+workFields(work),'work-edit','Save workspace'));
+}
+const fieldDefs=[
+ ['name','Item name','text',100,true],['category','Category',categories],['description','Description','area',2000],['color','Colour','text',70],['foundDate','Found date','date',null,true],['foundTime','Found time','time',null,true],['location','Found location','text',150,true],['storage','Storage location','text',150,true],['foundBy','Found by (optional)','text',100],['condition','Item condition',conditions],['notes','Private notes','area',2000]
+];
+const custodyFields=[
+ ['claimant','Claimant name (optional)','text',100],['contact','Contact details (optional)','text',150],['claimDate','Claim date','date',null,true],['verify','Ownership verification notes','area',2000],
+ ['returnDate','Return date','date',null,true],['returnTime','Return time','time',null,true],['staff','Handoff staff member','text',100,true],['ack','Handoff acknowledgement (optional)','text',200],['returnNotes','Return notes','area',2000]
+];
+function fields(defs,values){
+  return defs.map(([key,label,type,max,required])=>field(label,Array.isArray(type)?select(key,type,values[key]):type==='area'?textarea(key,values[key],max):input(key,type,values[key],(max?'maxlength="'+max+'" ':'')+(required?'required':'')),type==='area')).join('');
+}
+const clock=()=>new Date().toTimeString().slice(0,5);
+let itemDraft=null;
+function itemForm(kind,item=null){
+  if(mode!=='real'||!activeWorkspace())return;
+  itemDraft={kind,id:item?.id||'',workspaceId:activeWorkspace().id,base:rawState};
+  const values=item?{...item,name:kind==='duplicate'?('Copy of '+item.name).slice(0,100):item.name}:{category:'Other',condition:'Unknown',foundDate:localDay(),foundTime:clock()};
+  const photo=item?.photo?'<div class="photo-frame" data-photo="'+esc(item.photo)+'" data-alt="'+esc(item.name)+'"></div><label class="row small"><input type="checkbox" name="removePhoto"> Remove saved photograph'+(kind==='duplicate'?' from this copy':'')+'</label>':'';
+  modal(kind==='edit'?'Edit item':kind==='duplicate'?'Duplicate item':'Register found item',form('<div class="field-grid">'+fields(fieldDefs,values)+field('Photograph (optional, up to 5 MB)','<input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp,image/gif">',true)+'</div>'+photo+'<p class="notice">Record only the personal information needed for custody and handoff. Private notes are visible to anyone using this browser profile.</p>','item-save',kind==='edit'?'Save changes':'Register item'),'itemform');
+}
+function detailPairs(defs,item){
+  return defs.map(([key,label,type])=>{
+    const raw=item[key],value=type==='date'?formatDay(raw):raw;
+    return '<div><dt>'+label+'</dt><dd>'+esc(value||'—')+'</dd></div>';
+  }).join('');
+}
+function itemDetail(item){
+  if(!item)return;
+  const writes=mode==='real', photo=item.photo?'<div class="photo-frame" data-photo="'+esc(item.photo)+'" data-alt="'+esc(item.name)+'"></div>':'';
+  const history=workspaceActivity().filter(a=>a.itemId===item.id);
+  modal(item.name,'<div class="stack"><div class="row">'+badge(item.status)+'<span class="small muted">'+esc(item.id)+'</span></div>'+photo+
+    '<dl class="detail-grid">'+detailPairs(fieldDefs,item)+'<div><dt>Created</dt><dd>'+esc(dateTime(item.created))+'</dd></div><div><dt>Last updated</dt><dd>'+esc(dateTime(item.updated))+'</dd></div></dl>'+
+    '<details'+(item.status!=='Found'?' open':'')+'><summary>Claim and handoff information</summary><dl class="detail-grid">'+detailPairs(custodyFields,item)+'</dl></details>'+
+    '<details><summary>Item history · '+history.length+' entries</summary>'+activityList(history)+'</details>'+
+    (writes?'<div class="row">'+buttonItem('Change status','custody',item.id,'primary')+buttonItem('Edit','edit-item',item.id)+buttonItem('Duplicate','duplicate',item.id)+buttonItem('Delete','delete-item',item.id,'danger')+'</div>':'')+'</div>');
+}
+function custodyForm(item){
+  itemDraft={id:item.id,workspaceId:item.workspaceId,base:rawState};
+  modal('Update custody status',form('<p><strong>'+esc(item.name)+'</strong> · '+badge(item.status)+'</p>'+field('Status',select('status',statuses,item.status))+
+    '<p class="notice">Verify ownership before handoff. Keep personal information to a minimum and avoid recording identity documents.</p><div id="custody-fields" class="field-grid"></div>','custody-save','Save custody update',buttonItem('Back','item',item.id)));
+  showCustodyFields(item.status,item);
+}
+function showCustodyFields(status,item){
+  const region=$('#custody-fields');if(!region)return;
+  const claimOptional=custodyFields.slice(0,4).map(def=>def[0]==='claimDate'?[def[0],'Claim date (optional)',def[2],def[3],false]:def);
+  const defs=status==='Found'?[]:status==='Claimed'?custodyFields.slice(0,4):[...claimOptional,...custodyFields.slice(4)];
+  region.innerHTML=(status==='Found'?'<p class="wide muted small">Saving as Found clears claim and handoff fields. The status correction is added to item history.</p>':'')+
+    fields(defs,{...item,claimDate:item.claimDate||(status==='Claimed'?localDay():''),returnDate:item.returnDate||localDay(),returnTime:item.returnTime||clock()});
+}
+function itemValues(values){
+  const result={};
+  for(const [key,,type,max,required] of fieldDefs){
+    const v=String(values[key]??'').trim();
+    if(required&&!v||max&&v.length>max||Array.isArray(type)&&!type.includes(v))throw Error('Check the required item fields.');
+    result[key]=v;
+  }
+  return result;
+}
+function realItem(id){return mode==='real'?workspaceItems().find(i=>i.id===id):undefined}
+function currentDraftItem(){
+  if(mode!=='real'||activeWorkspace()?.id!==itemDraft?.workspaceId||rawState!==itemDraft.base)throw Error('Workspace records changed. Close this form and reopen it.');
+  return itemDraft.id?realItem(itemDraft.id):null;
+}
+async function saveItem(values){
+  const previous=currentDraftItem(), {kind,workspaceId,base}=itemDraft;
+  if(kind!=='add'&&!previous)throw Error('This item is no longer available.');
+  const fields=itemValues(values);
+  const item=kind==='edit'?{...previous,...fields,updated:now()}:{...fields,id:makeItemId(),workspaceId,status:'Found',created:now(),updated:now(),photo:previous?.photo||''};
+  validateCustody(item);
+  if(values.removePhoto)item.photo='';
+  let staged='';
+  try{
+    if(values.photoFile?.size){
+      const blob=await validatePhoto(values.photoFile);staged=uid();item.photo=staged;
+      await photoTx('readwrite',store=>store.put(blob,staged));
+    }
+    const next=structuredClone(state);
+    if(kind==='edit')next.items[next.items.findIndex(i=>i.id===item.id)]=item;else next.items.unshift(item);
+    track(next,workspaceId,kind==='edit'?'Item edited':kind==='duplicate'?'Item duplicated':'Item registered',item,'',kind==='edit'?'':'Found');
+    commit(next,base);
+  }catch(error){if(staged)await deletePhotos([staged]).catch(()=>{});throw error}
+  if(kind==='edit'&&previous.photo&&previous.photo!==item.photo){forgetPhotos([previous.photo]);void cleanupPhotos([previous.photo])}
+  finishSave(kind==='edit'?'Item updated.':'Item registered.',item);
+}
+function finishSave(message,item=null){
+  lock(false);dialog.close();renderApp();notify(message);if(item)itemDetail(item);
+}
+function saveCustody(values){
+  const previous=currentDraftItem();if(!previous||!statuses.includes(values.status))throw Error('This item or status is unavailable.');
+  const item={...previous,updated:now(),status:values.status};
+  const keys=values.status==='Found'?[]:values.status==='Claimed'?custodyFields.slice(0,4):custodyFields;
+  for(const [key] of custodyFields)item[key]='';
+  for(const [key,,,max] of keys){const value=String(values[key]??'').trim();if(max&&value.length>max)throw Error('A custody field exceeds its maximum length.');item[key]=value}
+  validateCustody(item);
+  const from=previous.status,to=item.status;
+  change(next=>{
+    next.items[next.items.findIndex(i=>i.id===item.id)]=item;
+    track(next,item.workspaceId,from===to?'Custody details edited':to==='Returned'?'Item returned':'Status changed',item,from,to);
+  });
+  finishSave(to==='Returned'?'Return saved.':'Custody saved.',item);
+}
+function deleteItem(item){
+  confirmAction('Delete this item?','Permanently remove <strong>'+esc(item.name)+'</strong> and its photograph if no other item uses it. The deletion will appear in local history.','Delete item',()=>{
+    change(next=>{next.items=next.items.filter(i=>i.id!==item.id);track(next,item.workspaceId,'Item deleted',item)});
+    if(item.photo){forgetPhotos([item.photo]);void cleanupPhotos([item.photo])}
+    finishSave('Item deleted.');
+  });
+}
+function deleteWorkspace(w){
+  confirmAction('Delete this workspace?','Permanently remove <strong>'+esc(w.name)+'</strong>, its items, photos and workspace history.','Delete workspace',()=>{
+    const photos=state.items.filter(i=>i.workspaceId===w.id).map(i=>i.photo).filter(Boolean);
+    change(next=>{
+      next.workspaces=next.workspaces.filter(x=>x.id!==w.id);
+      next.items=next.items.filter(i=>i.workspaceId!==w.id);
+      next.activity=next.activity.filter(a=>a.workspaceId!==w.id);
+      next.settings.active=next.workspaces[0]?.id||'';
+      track(next,'','Workspace deleted · '+w.name.slice(0,42));
+    });
+    forgetPhotos(photos);void cleanupPhotos(photos);finishSave('Workspace deleted.');
+  });
+}
+function restoreForm(){
+  restoreDraft=null;
+  modal('Restore a JSON backup',form(field('Select a FindFold JSON backup','<input type="file" name="backupFile" accept=".json,application/json" required>')+
+    '<p>The file is validated before you can merge or replace records. The maximum supported file size is 75 MB.</p>','import-preview','Preview backup'));
+}
+async function previewRestore(file){
+  if(!file?.size||file.size>MAX_BACKUP)throw Error('Choose a FindFold JSON backup up to 75 MB.');
+  let data;
+  try{data=JSON.parse(await file.text())}catch{throw Error('The selected file contains invalid JSON.')}
+  const parsed=await parseBackup(data);
+  restoreDraft={data:parsed,base:rawState};
+  lock(false);
+  modal('Review backup',form('<div class="notice"><strong>'+esc(file.name)+'</strong><br>'+parsed.workspaces.length+' workspaces · '+parsed.items.length+' items · '+parsed.activity.length+' activity entries · '+parsed.photos.size+' photos</div>'+
+    '<p class="small muted">Exported '+esc(dateTime(data.exportedAt))+'. '+(parsed.workspaces.length?'Workspaces: '+esc(parsed.workspaces.map(w=>w.name).join(', ')):'')+'</p>'+
+    field('Restore method',select('strategy',[['merge','Merge with local data'],['replace','Replace all local data']],'merge'))+
+    '<p>Merge keeps local data and imports copies with new IDs when IDs collide. Replace uses the backup’s records and settings.</p>','import-apply','Continue',button('Choose another file','restore')));
+}
+async function applyRestore(replace){
+  const {data,base}=restoreDraft;
+  if(rawState!==base)throw Error('Local data changed after the preview. Reopen the backup and preview it again.');
+  const keys=new Map([...data.photos.keys()].map(key=>[key,uid()]));
+  const incoming={...data,items:data.items.map(item=>({...item,photo:keys.get(item.photo)||''}))};
+  const next=merged(state,incoming,replace);
+  if(!next.settings.active)next.settings.active=next.workspaces[0]?.id||'';
+  track(next,'','Backup imported');
+  const obsolete=replace?state.items.map(item=>item.photo).filter(Boolean):[];
+  try{
+    if(keys.size)await photoTx('readwrite',store=>{for(const [key,value] of data.photos)store.put(value,keys.get(key))});
+    commit(next,base);
+  }catch(error){await deletePhotos([...keys.values()]).catch(()=>{});throw error}
+  forgetPhotos(obsolete);void cleanupPhotos(obsolete);
+  lock(false);dialog.close();useTheme();showMode('real','Settings');notify('Backup restored.');
+}
+function exportItems(items,name='items'){
+  const keys=['id',...Object.keys(itemShape)];
+  csv([keys,...items.map(i=>keys.map(key=>i[key]??''))],name);
+  notify('Item CSV downloaded.');
+}
+function exportReport(){
+  if(reportDates.from&&reportDates.to&&reportDates.from>reportDates.to)throw Error('Choose a valid report date range.');
+  const r=reportData(), rows=[['Metric','Period or group','Value'],['Filter','From',reportDates.from||''],['Filter','Through',reportDates.to||''],
+    ['Found registrations','Selected period',r.found.length],['Recorded returns','Selected period',r.returned.length],['Return rate (%)','Selected registrations',r.rate===null?'':r.rate.toFixed(2)],['Average return duration (days)','Selected returns',r.avg===null?'':r.avg.toFixed(2)]];
+  for(const [name,pairs] of [['Category',r.cats],['Found item age',r.ages],['Storage location',r.storage]])for(const [label,count] of pairs)rows.push([name,label,count]);
+  for(const [month,[found,returned]] of r.monthly)rows.push(['Monthly registrations',month,found],['Monthly returns',month,returned]);
+  csv(rows,'report');notify('Report CSV downloaded.');
+}
+async function clearData(){
+  if(storageIssue)throw Error(storageIssue);
+  const before=rawState;
+  if(localStorage.getItem(KEY)!==before)throw Error('Local records changed. Reopen Settings and try again.');
+  const photos=await photoTx('readonly',store=>store.getAllKeys()).catch(()=>null);
+  if(!photos&&state.items.some(i=>i.photo))throw Error('Photograph storage is unavailable. Close other tabs and retry.');
+  if(localStorage.getItem(KEY)!==before)throw Error('Local records changed. Reopen Settings and try again.');
+  localStorage.removeItem(KEY);state=emptyStore();rawState=null;
+  if(photos){forgetPhotos(photos);await cleanupPhotos(photos)}
+  useTheme();lock(false);dialog.close();showMode('landing');notify('Local FindFold data cleared.');
+}
+function openWorkspace(wid){
+  if(wid==='+'){for(const el of $$('[data-workspace]'))el.value=mode==='demo'?'demo':activeWorkspace()?.id||'+';start();return}
+  if(wid==='demo'){showMode('demo');return}
+  if(!state.workspaces.some(w=>w.id===wid))return;
+  if(state.settings.active!==wid)change(next=>next.settings.active=wid);
+  showMode('real');
+}
+document.addEventListener('click',async event=>{
+  const target=event.target.closest('[data-act]');
+  if(!target){if(event.target.closest('#landing-links a'))closeMenu();return}
+  event.preventDefault();
+  if(busy)return;
+  const {act,id}=target.dataset;
+  const item=()=>workspaceItems().find(i=>i.id===id);
+  try{
+    switch(act){
+    case 'home':case 'help':closeMenu();showMode('landing','Overview',act==='help'?'faq':'');break;
+    case 'demo':closeMenu();showMode('demo');break;
+    case 'open-work':showMode('real');break;
+    case 'start':closeMenu();start();break;
+    case 'menu':{
+      const open=$('#landing-links').classList.toggle('open');target.setAttribute('aria-expanded',String(open));target.setAttribute('aria-label',open?'Close navigation':'Open navigation');break;
+    }
+    case 'theme':setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');break;
+    case 'close':dialog.close();break;
+    case 'page':if(Object.hasOwn(pages,id)){page=id;filters={};reportDates={};renderApp();$('#app-main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}break;
+    case 'onboard-back':{
+      const f=$('form[data-form=onboard]',body);
+      if(f)Object.assign(onboarding,Object.fromEntries(new FormData(f)));
+      onboarding.step--;showOnboarding();break;
+    }
+    case 'edit-work':openWorkEdit();break;
+    case 'delete-work':if(mode==='real'&&activeWorkspace())deleteWorkspace(activeWorkspace());break;
+    case 'add':itemForm('add');break;
+    case 'item':itemDetail(item());break;
+    case 'edit-item':if(realItem(id))itemForm('edit',realItem(id));break;
+    case 'duplicate':if(realItem(id))itemForm('duplicate',realItem(id));break;
+    case 'delete-item':if(realItem(id))deleteItem(realItem(id));break;
+    case 'custody':if(realItem(id))custodyForm(realItem(id));break;
+    case 'clear-filters':filters={};renderApp();$('input[name=q]')?.focus();break;
+    case 'clear-report':reportDates={};renderApp();$('#reports-filter input')?.focus();break;
+    case 'csv-items':exportItems(selectedItems(),mode==='demo'?'demo-items':'items');break;
+    case 'csv-work':if(mode==='real')exportItems(workspaceItems());break;
+    case 'csv-report':exportReport();break;
+    case 'backup':case 'backup-work':if(mode==='real'){busy=true;try{await backup(act==='backup-work')}finally{busy=false}}break;
+    case 'restore':restoreForm();break;
+    case 'clear-data':if(mode==='real')confirmAction('Delete all local data?','Permanently remove every FindFold workspace, item, photograph, activity entry and preference from this browser profile.','Delete all local data',clearData);break;
+    case 'confirmed':if(permissionAction){lock(true);try{await permissionAction()}finally{lock(false)}}break;
+    }
+  }catch(error){if(dialog.open)formError(error.message);else notify(error.message)}
+});
+function closeMenu(){
+  $('#landing-links')?.classList.remove('open');
+  const trigger=$('[data-act=menu]');if(trigger){trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','Open navigation')}
+}
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&$('#landing-links')?.classList.contains('open')){closeMenu();$('[data-act=menu]').focus()}
+});
+dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
+document.addEventListener('submit',async event=>{
+  const f=event.target, action=f.dataset.form;if(!action)return;
+  event.preventDefault();if(busy)return;
+  const v=Object.fromEntries(new FormData(f));
+  formError('');
+  try{
+    if(action==='onboard'){
+      if(onboarding.step===2)onboarding.org=v.org;
+      if(onboarding.step===3)Object.assign(onboarding,workData({...onboarding,...v}));
+      if(onboarding.step<4){onboarding.step++;showOnboarding();return}
+      const workspace={...workData(onboarding),id:uid()};
+      change(next=>{next.workspaces.push(workspace);next.settings.active=workspace.id;track(next,workspace.id,'Workspace created')});
+      dialog.close();showMode('real');notify('Workspace created.');return;
+    }
+    if(action==='work-edit'&&mode==='real'){
+      const w=activeWorkspace(), result=workData(v);
+      change(next=>{Object.assign(next.workspaces.find(x=>x.id===w.id),result);track(next,w.id,'Workspace edited')});finishSave('Workspace updated.');return;
+    }
+    if(action==='import-apply'&&v.strategy==='replace'){
+      confirmAction('Replace all local records?','The backup will replace every local workspace, item, photograph, history entry and preference.','Replace local records',()=>applyRestore(true));return;
+    }
+    lock(true);
+    if(action==='item-save')await saveItem(v);
+    if(action==='custody-save')saveCustody(v);
+    if(action==='import-preview')await previewRestore(v.backupFile);
+    if(action==='import-apply')await applyRestore(false);
+  }catch(error){formError(error.message)}finally{lock(false)}
+});
+document.addEventListener('input',event=>{
+  const t=event.target;
+  if(t.id==='preview-search')renderPreview();
+  if(t.matches('[data-filter]')){filters.q=t.value;renderResults()}
+});
+document.addEventListener('change',event=>{
+  const t=event.target;
+  try{
+    if(t.id==='preview-work')renderPreview();
+    else if(t.matches('[data-theme-select]'))setTheme(t.value);
+    else if(t.matches('[data-workspace]'))openWorkspace(t.value);
+    else if(t.closest('form[data-form=custody-save]')&&t.name==='status'){
+      const current=Object.fromEntries(new FormData(t.form));
+      itemDraft.custodyValues={...itemDraft.custodyValues,...current};
+      showCustodyFields(t.value,{...currentDraftItem(),...itemDraft.custodyValues});
+    }else if(t.closest('.filterbox')&&t.closest('#app')){
+      if(t.closest('#reports-filter')){
+        reportDates[t.name]=t.value;
+        renderApp();
+        $('#reports-filter [name='+t.name+']')?.focus();
+      }else{filters[t.name]=t.value;renderResults()}
+    }else if(page==='Settings'&&t.closest('#app')&&['date','view'].includes(t.name)){
+      if(!(['local','iso','long','grid','list','table'].includes(t.value)))return;
+      change(next=>next.settings[t.name]=t.value);notify('Preference saved.');
+    }
+  }catch(error){if(dialog.open)formError(error.message);else{notify(error.message);if(mode!=='landing')renderApp()}}
+});
+window.addEventListener('storage',event=>{
+  if(event.key!==KEY&&event.key!==null)return;
+  loadState();useTheme();
+  if(mode==='real')renderApp();
+  notify('Local records changed in another tab.');
+});
+systemDark.addEventListener('change',useTheme);
+function syncLandingAction(){
+  const target=$('#get-started'), existing=!!activeWorkspace();
+  if(target){target.dataset.act=existing?'open-work':'start';target.textContent=existing?'Open Workspace':'Get Started'}
+}
+loadState();renderLanding();syncLandingAction();useTheme();
+if(activeWorkspace()&&!location.hash)showMode('real');
+
+
+const sceneLoops=new WeakMap();
+const intersection=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    target.classList.toggle('in-view',isIntersecting);
+    if(isIntersecting&&target.matches('[data-scene]')&&!motion.matches)mountScene(target);
+    sceneLoops.get(target)?.();
+    if(isIntersecting&&target.matches('.browser-wrap')&&!motion.matches){
+      const start=performance.now(), counts=$$('[data-count]',target);
+      const tick=ms=>{const percent=Math.min(1,(ms-start)/550);for(const el of counts)el.textContent=Math.ceil(percent*Number(el.dataset.count));if(percent<1)requestAnimationFrame(tick)};
+      requestAnimationFrame(tick);intersection.unobserve(target);
+    }
+    if(isIntersecting&&target.classList.contains('reveal'))intersection.unobserve(target);
+  }
+},{threshold:.12});
+for(const element of $$('.scene,.reveal,.browser-wrap'))intersection.observe(element);
+let scrollPending=false;
+function tiltPreview(){
+  scrollPending=false;if(mode!=='landing'||motion.matches)return;
+  const frame=$('.browser-wrap'), bounds=frame.getBoundingClientRect();
+  if(bounds.bottom<0||bounds.top>innerHeight)return;
+  frame.style.setProperty('--tilt',Math.max(-4,Math.min(15,(bounds.top/innerHeight-.22)*22))+'deg');
+}
+addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(tiltPreview)}},{passive:true});
+let threeModule;
+async function mountScene(host){
+  if(host.dataset.mounted)return;
+  host.dataset.mounted='pending';
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('webgl2',{alpha:true,antialias:innerWidth>620,powerPreference:'low-power'});
+  if(!ctx){host.dataset.mounted='fallback';return}
+  try{
+    threeModule ||= import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    const T=await threeModule;
+    const renderer=new T.WebGLRenderer({canvas,context:ctx,alpha:true,antialias:innerWidth>620});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth>620?1.65:1.25));
+    renderer.setClearColor(0,0);
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    const stage=new T.Scene(), camera=new T.PerspectiveCamera(36,1,.1,70);
+    camera.position.set(0,2,12);
+    stage.add(new T.HemisphereLight(0xcaffdf,0x305643,2.1));
+    for(const [color,strength,x,y,z] of [[0xd3ffdc,3.5,4,6,5],[0x49ff98,2.5,-5,2,-2]]){
+      const light=new T.DirectionalLight(color,strength);light.position.set(x,y,z);stage.add(light);
+    }
+    const mat=(color,metalness=0,roughness=.45)=>new T.MeshStandardMaterial({color,metalness,roughness});
+    const deep=mat(0x14382e), mint=mat(0x79d89e,.2), gold=mat(0xe5bd73,.57), white=mat(0xe2fff0,.14), blue=mat(0x55a5b0,.2), leather=mat(0xb37455), strap=mat(0x566d54);
+    const add=(parent,geometry,material,x=0,y=0,z=0)=>{const mesh=new T.Mesh(geometry,material);mesh.position.set(x,y,z);parent.add(mesh);return mesh};
+    const box=(parent,w,h,d,m,x=0,y=0,z=0)=>add(parent,new T.BoxGeometry(w,h,d),m,x,y,z);
+    const cyl=(parent,r1,r2,h,m,x=0,y=0,z=0)=>add(parent,new T.CylinderGeometry(r1,r2,h,20),m,x,y,z);
+    const ring=(parent,r,t,m,x=0,y=0,z=0)=>add(parent,new T.TorusGeometry(r,t,8,40),m,x,y,z);
+    const bead=(parent,r,m,x=0,y=0,z=0)=>add(parent,new T.SphereGeometry(r,16,10),m,x,y,z);
+    function line(parent,a,b,r,m){
+      const p=new T.Vector3(...a),q=new T.Vector3(...b);
+      const mesh=cyl(parent,r,r,p.distanceTo(q),m);
+      mesh.position.copy(p).lerp(q,.5);mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize());
+    }
+    const crate=new T.Group();stage.add(crate);crate.position.set(0,-.52,-.24);crate.rotation.y=-.41;
+    const crateMat=new T.MeshStandardMaterial({color:0x338257,emissive:0x31e982,emissiveIntensity:.11,metalness:.23,roughness:.42});
+    box(crate,2.05,.47,1.59,crateMat,0,-.46);
+    for(const x of [-.96,.96])box(crate,.13,.78,1.59,crateMat,x,-.02);
+    box(crate,2.05,.72,.13,crateMat,0,-.02,-.74);
+    box(crate,2.05,.58,.13,crateMat,0,-.08,.74);
+    box(crate,2.06,.095,1.64,mint,0,-.40);
+    box(crate,.91,.24,.019,deep,0,-.09,.811);
+    for(let i=0;i<6;i++)box(crate,.04+i%2*.02,.115,.012,white,-.31+i*.121,-.09,.828);
+    for(const [r,tilt] of [[2.63,1.37],[3.03,1.54],[3.41,1.46]]){
+      const geometry=new T.TorusGeometry(r,.009,5,96);
+      const orbit=add(stage,geometry,new T.MeshBasicMaterial({color:0x89ffc1,transparent:true,opacity:.22}),0,-1.08,-.1);
+      orbit.rotation.x=tilt;
+    }
+    const returnMark=new T.Group();stage.add(returnMark);returnMark.position.set(0,1.15,.34);
+    const checkMat=new T.MeshBasicMaterial({color:0xabffd0});
+    ring(returnMark,.61,.030,checkMat);
+    line(returnMark,[-.28,0,0],[-.06,-.22,0],.045,checkMat);
+    line(returnMark,[-.06,-.22,0],[.31,.20,0],.045,checkMat);
+    const shapes=[
+      g=>{ring(g,.27,.058,gold,0,.32);box(g,.105,.59,.09,gold,0,-.10);box(g,.24,.1,.09,gold,.075,-.31);box(g,.19,.09,.09,gold,.06,-.17)},
+      g=>{box(g,1.01,.66,.24,leather);box(g,.87,.49,.02,deep,0,0,.13);box(g,.4,.22,.07,leather,.34,-.06,.16);bead(g,.064,gold,.32,-.06,.21)},
+      g=>{box(g,.91,1.03,.43,blue);cyl(g,.455,.455,.43,blue,0,.5).rotation.x=Math.PI/2;box(g,.72,.35,.15,deep,0,-.21,.27);ring(g,.16,.035,deep,0,.91);box(g,.07,.8,.016,white,0,.12,.228)},
+      g=>{box(g,.35,1.31,.09,strap);cyl(g,.36,.36,.14,gold).rotation.x=Math.PI/2;cyl(g,.29,.29,.024,deep,0,0,.081).rotation.x=Math.PI/2;line(g,[0,.16,.104],[0,0,.104],.021,white);line(g,[0,0,.104],[.12,-.05,.104],.021,white)},
+      g=>{cyl(g,.27,.28,.83,blue,0,-.09);cyl(g,.16,.27,.18,blue,0,.415);cyl(g,.16,.16,.15,deep,0,.58);cyl(g,.278,.278,.24,white,0,-.07)},
+      g=>{for(const x of [-.22,.22]){bead(g,.19,white,x,.23);box(g,.15,.49,.14,white,x,-.03);bead(g,.073,deep,x+.03,.28,.15)}}
+    ];
+    const positions=[[-2.52,.91,.38],[2.41,1.47,-.08],[-.07,2.29,-.6],[2.55,-.60,.80],[-2.35,-.70,.62],[.75,-1.36,1.25]];
+    const names=['KEYS','WALLET','BACKPACK','WRISTWATCH','BOTTLE','EARBUDS'];
+    function labelTexture(text){
+      const c=document.createElement('canvas');c.width=256;c.height=72;const p=c.getContext('2d');
+      p.fillStyle='#102f24';p.fillRect(0,0,256,72);p.strokeStyle='#71ac89';p.lineWidth=4;p.strokeRect(2,2,252,68);
+      p.fillStyle='#d3ffe2';p.font='bold 27px monospace';p.textAlign='center';p.textBaseline='middle';p.fillText(text,128,37);
+      const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;return texture;
+    }
+    const returning=host.dataset.scene==='return';
+    const objects=shapes.slice(0,returning?1:shapes.length).map((shape,index)=>{
+      const group=new T.Group();stage.add(group);shape(group);
+      const label=new T.Sprite(new T.SpriteMaterial({map:labelTexture(names[index]),transparent:true,depthWrite:false}));
+      stage.add(label);label.scale.set(.92,.26,1);
+      return {group,label,origin:new T.Vector3(...positions[index])};
+    });
+    const dots=[];
+    for(let i=0;i<(innerWidth>620?54:22);i++){
+      const phase=i*2.399,r=1.75+(i%13)*.165;
+      dots.push(Math.cos(phase)*r, Math.sin(i*1.7)*1.8, Math.sin(phase)*r);
+    }
+    const particles=new T.BufferGeometry();particles.setAttribute('position',new T.Float32BufferAttribute(dots,3));
+    const field=new T.Points(particles,new T.PointsMaterial({color:0xa0ffca,size:.038,transparent:true,opacity:.63}));stage.add(field);
+    const pointer={x:0,y:0};
+    host.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const b=host.getBoundingClientRect();pointer.x=(event.clientX-b.left)/b.width-.5;pointer.y=(event.clientY-b.top)/b.height-.5});
+    host.addEventListener('pointerleave',()=>{pointer.x=0;pointer.y=0});
+    const resize=()=>{if(!host.clientWidth||!host.clientHeight)return;const width=host.clientWidth,height=host.clientHeight;camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false)};
+    new ResizeObserver(resize).observe(host);
+    host.prepend(canvas);host.classList.add('webgl');host.dataset.mounted='webgl';resize();
+    const ease=(a,b,t)=>T.MathUtils.smoothstep(t,a,b);
+    const center=new T.Vector3(0,-.59,-.11);
+    let elapsed=0,previous=null;
+    const frame=ms=>{
+      if(!host.classList.contains('in-view')||document.hidden||motion.matches||mode!=='landing'){previous=null;return}
+      if(previous!==null)elapsed+=Math.min(.05,(ms-previous)/1000);previous=ms;
+      const t=elapsed%(returning?9:13), arrival=ease(3.7,6.2,t)*(1-ease(8.1,returning?8.98:11.5,t));
+      const scroll=T.MathUtils.clamp(host.getBoundingClientRect().top/innerHeight,-1,1);
+      camera.position.x+=(pointer.x*.78-camera.position.x)*.05;
+      camera.position.y+=(1.6-pointer.y*.75+scroll*.36-camera.position.y)*.05;camera.position.z=returning?11.35:13.4;
+      camera.lookAt(0,.26,0);
+      crateMat.emissiveIntensity=.10+arrival*.67;crate.rotation.y=-.36+Math.sin(elapsed*.45)*.09;
+      returnMark.scale.setScalar(Math.max(.0001,ease(5.7,6.5,t)*(1-ease(7.6,8.8,t))));
+      field.rotation.y=elapsed*.09;
+      for(const [i,{group,label,origin}] of objects.entries()){
+        group.position.copy(origin).lerp(center,arrival);
+        group.position.y+=Math.sin(elapsed*1.4+i)*.18*(1-arrival);
+        group.rotation.set(Math.sin(elapsed*.61+i)*.19,elapsed*.30+i*.52,Math.sin(elapsed*.84+i)*.22);
+        group.scale.setScalar(1-arrival*.94);
+        label.position.copy(group.position);label.position.x+=i%2?.31:-.14;label.position.y-=.67;label.position.z+=.25;
+        label.material.opacity=ease(.2,1.8,t)*(1-arrival)*.92;
+      }
+      renderer.render(stage,camera);
+    };
+    const sync=()=>{const playing=host.classList.contains('in-view')&&!document.hidden&&!motion.matches&&mode==='landing';if(!playing)previous=null;renderer.setAnimationLoop(playing?frame:null)};
+    sceneLoops.set(host,sync);sync();
+    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.setAnimationLoop(null);sceneLoops.delete(host);canvas.remove();host.classList.remove('webgl');host.dataset.mounted='fallback'},{once:true});
+  }catch{host.dataset.mounted='fallback';ctx.getExtension('WEBGL_lose_context')?.loseContext()}
+}
+motion.addEventListener('change',()=>{
+  for(const host of $$('.scene')){
+    host.classList.toggle('webgl',!motion.matches&&host.dataset.mounted==='webgl');
+    const canvas=$('canvas',host);if(canvas)canvas.hidden=motion.matches;
+    if(!motion.matches&&host.classList.contains('in-view'))mountScene(host);
+    sceneLoops.get(host)?.();
+  }
+});
+document.addEventListener('visibilitychange',()=>{for(const scene of $$('.scene'))sceneLoops.get(scene)?.()});
+if(matchMedia('(pointer: fine)').matches){
+  for(const target of $$('.hero .btn,.final-cta .btn')){
+    target.addEventListener('pointermove',event=>{
+      if(motion.matches)return;
+      const rect=target.getBoundingClientRect();
+      target.style.setProperty('--mag-x',(event.clientX-rect.left-rect.width/2)*.10+'px');
+      target.style.setProperty('--mag-y',(event.clientY-rect.top-rect.height/2)*.17+'px');
+    });
+    target.addEventListener('pointerleave',()=>{target.style.removeProperty('--mag-x');target.style.removeProperty('--mag-y')});
+  }
+}
+</script>
+</body>
+</html>
+
+
