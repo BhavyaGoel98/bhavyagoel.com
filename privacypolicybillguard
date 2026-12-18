@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official Privacy Policy for BillGuard - Bill Management and Payment Reminder App.">
+  <title>BillGuard - Privacy Policy</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fc;
+      color: #202b40;
+      line-height: 1.8;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 45px;
+      border-radius: 16px;
+      box-shadow: 0 8px 35px rgba(0,0,0,0.06);
+    }
+
+    .brand {
+      color: #2457d6;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #172033;
+      margin-bottom: 10px;
+    }
+
+    .updated {
+      color: #778197;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      color: #2457d6;
+      font-size: 21px;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    ul {
+      padding-left: 25px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    a {
+      color: #2457d6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      border-top: 1px solid #e5eaf2;
+      margin-top: 40px;
+      padding-top: 20px;
+      color: #778197;
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">BillGuard</div>
+
+  <h1>Privacy Policy</h1>
+
+  <p class="updated">
+    Effective Date: December 18, 2026<br>
+    Last Updated: December 18, 2026
+  </p>
+
+  <p>
+    Welcome to BillGuard. Your privacy is important to us.
+    This Privacy Policy explains how BillGuard collects, uses,
+    stores, and protects information when you use our mobile
+    application.
+  </p>
+
+  <p>
+    BillGuard is a bill management and payment reminder
+    application that helps users record their bills, manage
+    upcoming payment dates, and receive reminders so they
+    can make payments on time.
+  </p>
+
+  <h2>1. Information We Collect</h2>
+
+  <p>
+    When using BillGuard, users may voluntarily provide
+    information such as:
+  </p>
+
+  <ul>
+    <li>Bill names and service provider names.</li>
+    <li>Bill amounts, if entered.</li>
+    <li>Upcoming payment dates and due dates.</li>
+    <li>Billing frequency and payment schedules.</li>
+    <li>Reminder preferences.</li>
+    <li>Other information entered to manage bills.</li>
+  </ul>
+
+  <p>
+    The information collected depends on the features
+    available in the version of the application you use.
+  </p>
+
+  <h2>2. How We Use Your Information</h2>
+
+  <p>Information may be used to:</p>
+
+  <ul>
+    <li>Save and organise your bills.</li>
+    <li>Display upcoming payment dates.</li>
+    <li>Schedule payment reminders.</li>
+    <li>Improve application functionality.</li>
+    <li>Maintain application security and reliability.</li>
+    <li>Troubleshoot technical problems.</li>
+  </ul>
+
+  <p>
+    BillGuard is a reminder application. It does not
+    automatically make payments on your behalf.
+    Users remain responsible for completing their payments.
+  </p>
+
+  <h2>3. Firebase Services and Cloud Storage</h2>
+
+  <p>
+    BillGuard uses Google Firebase services as part of its
+    application infrastructure.
+  </p>
+
+  <p>
+    Information entered into BillGuard may be transmitted
+    to and processed or stored using Firebase services
+    to support application functionality.
+  </p>
+
+  <p>
+    Depending on the Firebase products enabled in the
+    application, technical information relating to
+    application operation, diagnostics, authentication,
+    or usage may also be processed.
+  </p>
+
+  <p>
+    Firebase is provided by Google. For more information
+    about how Google handles information, please visit:
+  </p>
+
+  <ul>
+    <li>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+        Google Privacy Policy
+      </a>
+    </li>
+    <li>
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
+        Firebase Privacy and Security Information
+      </a>
+    </li>
+  </ul>
+
+  <h2>4. Notifications and Reminders</h2>
+
+  <p>
+    BillGuard may use your device's notification features
+    to remind you about upcoming bill payment dates.
+  </p>
+
+  <p>
+    Users can manage notification permissions through
+    their device settings.
+  </p>
+
+  <p>
+    If notifications are disabled or restricted,
+    reminders may not appear as expected.
+  </p>
+
+  <h2>5. Information Sharing</h2>
+
+  <p>
+    We do not sell users' personal information.
+  </p>
+
+  <p>
+    Information may be processed by Google Firebase
+    to provide the application's backend functionality.
+  </p>
+
+  <p>
+    Information may also be disclosed when required
+    by applicable laws, regulations, or valid legal processes.
+  </p>
+
+  <h2>6. Data Retention and Deletion</h2>
+
+  <p>
+    Information is retained for as long as reasonably
+    necessary to provide the application's services
+    and meet applicable operational or legal requirements.
+  </p>
+
+  <p>
+    Users can request deletion of their information
+    by contacting the developer using the contact details
+    provided below.
+  </p>
+
+  <p>
+    Uninstalling BillGuard from a device may not automatically
+    delete information already stored in Firebase or other
+    cloud services.
+  </p>
+
+  <h2>7. Data Security</h2>
+
+  <p>
+    We take reasonable measures to protect information
+    handled through BillGuard and its supporting services.
+  </p>
+
+  <p>
+    However, no method of electronic transmission or
+    storage is completely secure. We cannot guarantee
+    absolute security of information.
+  </p>
+
+  <h2>8. Children's Privacy</h2>
+
+  <p>
+    BillGuard is a general-purpose bill management and
+    reminder application. It is not specifically designed
+    for children.
+  </p>
+
+  <p>
+    We do not knowingly seek to collect personal information
+    from children in violation of applicable laws.
+  </p>
+
+  <h2>9. Third-Party Services</h2>
+
+  <p>
+    BillGuard uses Google Firebase services. These services
+    may process information according to their own privacy
+    policies and terms.
+  </p>
+
+  <p>
+    If additional third-party services are introduced,
+    this Privacy Policy may be updated to explain
+    the relevant data practices.
+  </p>
+
+  <h2>10. Changes to This Privacy Policy</h2>
+
+  <p>
+    We may update this Privacy Policy from time to time
+    to reflect changes in the application, its services,
+    or applicable legal requirements.
+  </p>
+
+  <p>
+    Any updated version will be published on this page
+    with a revised Last Updated date.
+  </p>
+
+  <h2>11. Contact Us</h2>
+
+  <p>
+    If you have questions about this Privacy Policy,
+    data handling, or deletion requests, please contact us:
+  </p>
+
+  <p>
+    <strong>Application Name:</strong> BillGuard<br>
+    <strong>Developer:</strong> [YOUR DEVELOPER NAME]<br>
+    <strong>Email:</strong> [YOUR SUPPORT EMAIL]
+  </p>
+
+  <div class="footer">
+    © 2026 BillGuard. All rights reserved.
+    <br>
+    This Privacy Policy applies to the BillGuard mobile application.
+  </div>
+
+</div>
+
+</body>
+</html>
